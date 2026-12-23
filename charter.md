@@ -257,8 +257,10 @@ yet.
 CI workflows (ci/alpha/release, harden-runner, gated signing) ported
 from sidestep and renamed. Signing is gated on `vars.SIGNING_ENABLED`
 — enabling requires adding bloomctl to the org-level signing/notary/
-tap secret allowlists (same 7 secrets sidestep uses). First alpha
-publishes the `Formula/bloomctl.rb` to `ArcavenAE/homebrew-tap`.
+tap secret allowlists (same 7 secrets sidestep uses). The tap's own sync
+job publishes `Formula/bloomctl.rb` to `ArcavenAE/homebrew-tap` from the
+newest alpha release; `alpha.yml` does not write to the tap. If signing is
+skipped, the alpha stays a draft release and is not published.
 bd: aae-orc-b6dg.8.
 
 ### F6: Prism as a Kind Family
