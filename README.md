@@ -46,7 +46,10 @@ same formula switches to the stable version. No separate `-a` channel:
 kos's pattern.
 
 If signing is skipped, the alpha stays a draft release, which nobody
-without write access can download, by Homebrew, mise or hand.
+without write access can download, by Homebrew, mise or hand. A draft that
+someone publishes by hand does reach Homebrew: the tap's sync takes any
+release that is not a draft, and checks an attestation only when one is
+attached.
 
 ```sh
 brew tap ArcavenAE/tap                        # one-time
