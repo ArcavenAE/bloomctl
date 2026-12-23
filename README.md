@@ -37,10 +37,19 @@ different vendor.
 
 ## Install
 
-bloomctl is published as a single Homebrew formula. CI updates it on
-every push to `main` (alpha versions like `alpha-20260715-…`); when the
-first stable tag is cut, the same formula switches to the stable
-version. No separate `-a` channel — kos's pattern.
+bloomctl is published as a single Homebrew formula. CI cuts a signed
+alpha release on a push to `main` that changes more than docs (versions
+like `alpha-20260715-…`), and the tap's own sync job then updates the
+formula. That job is scheduled every 15 minutes and can run later; delays
+of up to 27 minutes have been seen. When the first stable tag is cut, the
+same formula switches to the stable version. No separate `-a` channel:
+kos's pattern.
+
+If signing is skipped, the alpha stays a draft release, which nobody
+without write access can download, by Homebrew, mise or hand. A draft that
+someone publishes by hand does reach Homebrew: the tap's sync takes any
+release that is not a draft, and checks an attestation only when one is
+attached.
 
 ```sh
 brew tap ArcavenAE/tap                        # one-time
