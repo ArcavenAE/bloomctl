@@ -54,29 +54,29 @@ unmaintained = "all"
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 ignore = [
-    # paste 1.0.15 — unmaintained per RUSTSEC-2024-0436. Pulled transitively
-    # via cel-interpreter (the predicate engine for `bloomctl filter`).
-    # paste is a small, stable proc-macro helper widely depended-on across
-    # the ecosystem; the "unmaintained" status reflects upstream archival,
-    # not a known vulnerability. Accept until cel-rust drops paste or a
-    # safe replacement is published.
-    { id = "RUSTSEC-2024-0436", reason = "paste transitively via cel-interpreter; stable and widely used; no known vulnerability" },
-    # zvariant, zbus_names and zvariant_derive are unmaintained per
-    # RUSTSEC-2026-0370, 0371 and 0372, with no patched release. All three come
-    # from zbus 5.19, which keyring 4.2.0 pulls through
-    # zbus-secret-service-keyring-store 1.0.1 and secret-service 5.2.0. Both
-    # still require zbus ^5. zbus 6.3 exists, but secret-service 6 is only
-    # 6.0.0-rc.1, so the way out is blocked at the keyring store, not at zbus.
-    # Re-check 2026-12-18.
-    { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained, no patched release; zbus 5.19 comes through keyring 4.2.0's zbus-secret-service-keyring-store 1.0.1 and secret-service 5.2.0, which still require zbus ^5 (zbus 6.3 exists; secret-service 6 is rc.1 only); re-check 2026-12-18" },
-    { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained, no patched release; zbus 5.19 comes through keyring 4.2.0's zbus-secret-service-keyring-store 1.0.1 and secret-service 5.2.0, which still require zbus ^5 (zbus 6.3 exists; secret-service 6 is rc.1 only); re-check 2026-12-18" },
-    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained, no patched release; zbus 5.19 comes through keyring 4.2.0's zbus-secret-service-keyring-store 1.0.1 and secret-service 5.2.0, which still require zbus ^5 (zbus 6.3 exists; secret-service 6 is rc.1 only); re-check 2026-12-18" },
-    # chrono 0.4.x is unmaintained per RUSTSEC-2026-0543, with no patched
-    # version. bloomctl-cli, bloomctl-api and bloomctl-sdk use it directly, and
+    # paste 1.0.15, unmaintained per RUSTSEC-2024-0436 (patched = []). Pulled
+    # only by cel-interpreter 0.10.0, its newest release. The same project now
+    # publishes as `cel`, which uses pastey from 0.13.0 (0.10.0 to 0.12.0 still
+    # require paste); moving to it is a code change in bloomctl-cli and
+    # bloomctl-sdk. Re-check 2027-01-23.
+    { id = "RUSTSEC-2024-0436", reason = "paste comes only through cel-interpreter 0.10.0; no patched release; the fix is moving to cel 0.13.0 or later (0.10.0 to 0.12.0 still require paste); re-check 2027-01-23" },
+    # zvariant, zbus_names and zvariant_derive are unmaintained as standalone
+    # crates per RUSTSEC-2026-0370, 0371 and 0372 (patched = []); zbus 6
+    # absorbed them. All three come through keyring 4.2.0,
+    # zbus-secret-service-keyring-store 1.0.1, secret-service 5.2.0 and
+    # zbus 5.19.0. Store 2.0.0 and secret-service 6.0.0 use zbus 6, but keyring
+    # 4.2.0 and 5.0.0-alpha.1 still require store ^1, so the way out is to
+    # replace the keyring crate with keyring-core and stores. Re-check 2027-01-23.
+    { id = "RUSTSEC-2026-0370", reason = "zvariant unmaintained, no patched release; comes through keyring 4.2.0, zbus-secret-service-keyring-store 1.0.1, secret-service 5.2.0 and zbus 5.19.0; store 2.0.0 and secret-service 6.0.0 use zbus 6, but keyring 4.2.0 and 5.0.0-alpha.1 still require store ^1, so the fix is replacing the keyring crate with keyring-core and stores; re-check 2027-01-23" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names unmaintained, no patched release; comes through keyring 4.2.0, zbus-secret-service-keyring-store 1.0.1, secret-service 5.2.0 and zbus 5.19.0; store 2.0.0 and secret-service 6.0.0 use zbus 6, but keyring 4.2.0 and 5.0.0-alpha.1 still require store ^1, so the fix is replacing the keyring crate with keyring-core and stores; re-check 2027-01-23" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive unmaintained, no patched release; comes through keyring 4.2.0, zbus-secret-service-keyring-store 1.0.1, secret-service 5.2.0 and zbus 5.19.0; store 2.0.0 and secret-service 6.0.0 use zbus 6, but keyring 4.2.0 and 5.0.0-alpha.1 still require store ^1, so the fix is replacing the keyring crate with keyring-core and stores; re-check 2027-01-23" },
+    # chrono 0.4.x is unmaintained per RUSTSEC-2026-0543 (patched = []).
+    # bloomctl-cli, bloomctl-api and bloomctl-sdk use it directly, and
     # cel-interpreter pulls it too through its "chrono" feature (workspace
-    # Cargo.toml), so migrating bloomctl's own code alone does not clear the
-    # advisory. Re-check 2026-12-18.
-    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no patched version; also via cel-interpreter chrono feature, so a bloomctl-only migration does not clear it; re-check 2026-12-18" },
+    # Cargo.toml), so moving bloomctl's own code to jiff or time does not clear
+    # it alone. cel 0.16.1 has the same optional chrono dependency, on by
+    # default, so that feature has to be off as well. Re-check 2027-01-23.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no patched version; used directly and via the cel-interpreter chrono feature, so moving bloomctl to jiff or time does not clear it alone (cel 0.16.1 has the same optional dependency, on by default); re-check 2027-01-23" },
 ]
 
 [sources]
