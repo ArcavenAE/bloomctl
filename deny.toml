@@ -56,9 +56,10 @@ db-urls = ["https://github.com/rustsec/advisory-db"]
 ignore = [
     # paste 1.0.15, unmaintained per RUSTSEC-2024-0436 (patched = []). Pulled
     # only by cel-interpreter 0.10.0, its newest release. The same project now
-    # publishes as `cel`, which uses pastey; moving to it is a code change in
-    # bloomctl-cli and bloomctl-sdk. Re-check 2027-01-23.
-    { id = "RUSTSEC-2024-0436", reason = "paste comes only through cel-interpreter 0.10.0; no patched release; the fix is moving to the cel crate; re-check 2027-01-23" },
+    # publishes as `cel`, which uses pastey from 0.13.0 (0.10.0 to 0.12.0 still
+    # require paste); moving to it is a code change in bloomctl-cli and
+    # bloomctl-sdk. Re-check 2027-01-23.
+    { id = "RUSTSEC-2024-0436", reason = "paste comes only through cel-interpreter 0.10.0; no patched release; the fix is moving to cel 0.13.0 or later (0.10.0 to 0.12.0 still require paste); re-check 2027-01-23" },
     # zvariant, zbus_names and zvariant_derive are unmaintained as standalone
     # crates per RUSTSEC-2026-0370, 0371 and 0372 (patched = []); zbus 6
     # absorbed them. All three come through keyring 4.2.0,
@@ -72,9 +73,10 @@ ignore = [
     # chrono 0.4.x is unmaintained per RUSTSEC-2026-0543 (patched = []).
     # bloomctl-cli, bloomctl-api and bloomctl-sdk use it directly, and
     # cel-interpreter pulls it too through its "chrono" feature (workspace
-    # Cargo.toml), so migrating bloomctl's own code alone does not clear the
-    # advisory. The fix is moving to jiff or time. Re-check 2027-01-23.
-    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no patched version; used directly and via the cel-interpreter chrono feature; the fix is moving to jiff or time; re-check 2027-01-23" },
+    # Cargo.toml), so moving bloomctl's own code to jiff or time does not clear
+    # it alone. cel 0.16.1 has the same optional chrono dependency, on by
+    # default, so that feature has to be off as well. Re-check 2027-01-23.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no patched version; used directly and via the cel-interpreter chrono feature, so moving bloomctl to jiff or time does not clear it alone (cel 0.16.1 has the same optional dependency, on by default); re-check 2027-01-23" },
 ]
 
 [sources]
