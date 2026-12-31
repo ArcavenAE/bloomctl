@@ -5,443 +5,96 @@
 #[allow(unused_imports)]
 pub use progenitor_client::{ByteStream, ClientInfo, Error, ResponseValue};
 #[allow(unused_imports)]
-use progenitor_client::{ClientHooks, OperationInfo, RequestBuilderExt, encode_path};
+use progenitor_client::{ClientHooks, OperationInfo, QueryParam, RequestBuilderExt, encode_path};
+/// Items consumers will typically use such as the Client.
+pub mod prelude {
+    #[allow(unused_imports)]
+    pub use super::Client;
+}
 /// Types used as operation parameters and responses.
 #[allow(clippy::all)]
 pub mod types {
-    /// Error types.
-    pub mod error {
-        /// Error from a `TryFrom` or `FromStr` implementation.
-        pub struct ConversionError(::std::borrow::Cow<'static, str>);
-        impl ::std::error::Error for ConversionError {}
-        impl ::std::fmt::Display for ConversionError {
-            fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> Result<(), ::std::fmt::Error> {
-                ::std::fmt::Display::fmt(&self.0, f)
-            }
-        }
-        impl ::std::fmt::Debug for ConversionError {
-            fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> Result<(), ::std::fmt::Error> {
-                ::std::fmt::Debug::fmt(&self.0, f)
-            }
-        }
-        impl From<&'static str> for ConversionError {
-            fn from(value: &'static str) -> Self {
-                Self(value.into())
-            }
-        }
-        impl From<String> for ConversionError {
-            fn from(value: String) -> Self {
-                Self(value.into())
-            }
-        }
-    }
     ///`DeleteBlueprintsBlueprintIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteBlueprintsBlueprintIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteBlueprintsBlueprintIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteDevicesDeviceIdDetailsLostmodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "message": {
-    ///      "description": "Success message",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteDevicesDeviceIdDetailsLostmodeResponse {
         ///Success message
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub message: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for DeleteDevicesDeviceIdDetailsLostmodeResponse {
-        fn default() -> Self {
-            Self {
-                message: Default::default(),
-            }
-        }
-    }
     ///`DeleteDevicesDeviceIdNotesNoteIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteDevicesDeviceIdNotesNoteIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteDevicesDeviceIdNotesNoteIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteIntegrationsAppleAdeAdeTokenIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteIntegrationsAppleAdeAdeTokenIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteIntegrationsAppleAdeAdeTokenIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteLibraryCustomAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteLibraryCustomAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteLibraryCustomAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteLibraryCustomProfilesLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteLibraryCustomProfilesLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteLibraryCustomProfilesLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteLibraryCustomScriptsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteLibraryCustomScriptsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteLibraryCustomScriptsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteLibraryIpaAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteLibraryIpaAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteLibraryIpaAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteTagsTagIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteTagsTagIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for DeleteTagsTagIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`DeleteUsersUserIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "detail": {
-    ///      "examples": [
-    ///        "User still assigned to one or more devices."
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct DeleteUsersUserIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub detail: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for DeleteUsersUserIdResponse {
-        fn default() -> Self {
-            Self {
-                detail: Default::default(),
-            }
-        }
-    }
     ///`Error`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "description": "Error message",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct Error {
         ///Error message
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for Error {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetAuditEventsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetAuditEventsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetAuditEventsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetBehavioralDetectionsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBehavioralDetectionsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetBehavioralDetectionsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetBehavioralDetectionsSortBy`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "threat_id",
-    ///    "classification",
-    ///    "device_name",
-    ///    "parent_process_name",
-    ///    "target_process_name",
-    ///    "detection_date",
-    ///    "status"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -504,14 +157,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for GetBehavioralDetectionsSortBy {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for GetBehavioralDetectionsSortBy {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -521,641 +166,141 @@ pub mod types {
         }
     }
     ///`GetBlueprintsBlueprintIdListLibraryItemsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "count": {
-    ///      "description": "The total count of library items",
-    ///      "type": "integer"
-    ///    },
-    ///    "next": {
-    ///      "description": "The URL for the next page of results, if available. If not available will value will be null",
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "previous": {
-    ///      "description": "The URL for the previous page of results, if available. If not available will value will be null",
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "results": {
-    ///      "description": "An array containing library item objects",
-    ///      "type": "array",
-    ///      "items": {
-    ///        "type": "object",
-    ///        "properties": {
-    ///          "id": {
-    ///            "description": "The ID of the library item",
-    ///            "type": "string"
-    ///          },
-    ///          "name": {
-    ///            "description": "The name of the library item",
-    ///            "type": "string"
-    ///          }
-    ///        }
-    ///      }
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBlueprintsBlueprintIdListLibraryItemsResponse {
         ///The total count of library items
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub count: ::std::option::Option<i64>,
         ///The URL for the next page of results, if available. If not available will value will be null
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub next: ::std::option::Option<::std::string::String>,
         ///The URL for the previous page of results, if available. If not available will value will be null
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub previous: ::std::option::Option<::std::string::String>,
         ///An array containing library item objects
         #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
         pub results: ::std::vec::Vec<GetBlueprintsBlueprintIdListLibraryItemsResponseResultsItem>,
     }
-    impl ::std::default::Default for GetBlueprintsBlueprintIdListLibraryItemsResponse {
-        fn default() -> Self {
-            Self {
-                count: Default::default(),
-                next: Default::default(),
-                previous: Default::default(),
-                results: Default::default(),
-            }
-        }
-    }
     ///`GetBlueprintsBlueprintIdListLibraryItemsResponseResultsItem`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "id": {
-    ///      "description": "The ID of the library item",
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "The name of the library item",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBlueprintsBlueprintIdListLibraryItemsResponseResultsItem {
         ///The ID of the library item
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub id: ::std::option::Option<::std::string::String>,
         ///The name of the library item
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetBlueprintsBlueprintIdListLibraryItemsResponseResultsItem {
-        fn default() -> Self {
-            Self {
-                id: Default::default(),
-                name: Default::default(),
-            }
-        }
-    }
     ///`GetBlueprintsBlueprintIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBlueprintsBlueprintIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetBlueprintsBlueprintIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetBlueprintsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBlueprintsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetBlueprintsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetBlueprintsTemplatesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetBlueprintsTemplatesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetBlueprintsTemplatesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdActivityResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdActivityResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdActivityResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdCommandsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdCommandsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetDevicesDeviceIdCommandsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetDevicesDeviceIdDetailsLostmodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "device_id": {
-    ///      "description": "The unique identifier of the device",
-    ///      "type": "string"
-    ///    },
-    ///    "lost_mode": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "disable_status": {
-    ///          "description": "The status of disabling Lost Mode",
-    ///          "type": "string"
-    ///        },
-    ///        "disable_status_at": {
-    ///          "description": "When Lost Mode was disabled",
-    ///          "type": "string",
-    ///          "format": "date-time"
-    ///        },
-    ///        "disabled_by": {
-    ///          "description": "The user who disabled Lost Mode",
-    ///          "type": "string"
-    ///        },
-    ///        "enable_status_at": {
-    ///          "description": "When Lost Mode was enabled",
-    ///          "type": "string",
-    ///          "format": "date-time"
-    ///        },
-    ///        "enabled_by": {
-    ///          "description": "The user who enabled Lost Mode",
-    ///          "type": "string"
-    ///        },
-    ///        "last_location": {
-    ///          "type": "object",
-    ///          "properties": {
-    ///            "latitude": {
-    ///              "description": "The latitude of the last known location",
-    ///              "type": "string"
-    ///            },
-    ///            "longitude": {
-    ///              "description": "The longitude of the last known location",
-    ///              "type": "string"
-    ///            }
-    ///          }
-    ///        },
-    ///        "last_location_at": {
-    ///          "description": "When the last location was recorded",
-    ///          "type": "string",
-    ///          "format": "date-time"
-    ///        },
-    ///        "last_location_status": {
-    ///          "description": "The status of the last location update",
-    ///          "type": "string",
-    ///          "enum": [
-    ///            "SUCCESS",
-    ///            "FAILED"
-    ///          ]
-    ///        },
-    ///        "last_location_status_at": {
-    ///          "description": "When the last location status was updated",
-    ///          "type": "string",
-    ///          "format": "date-time"
-    ///        },
-    ///        "lock_screen_footnote": {
-    ///          "description": "The footnote displayed on the lock screen",
-    ///          "type": "string"
-    ///        },
-    ///        "lock_screen_message": {
-    ///          "description": "The message displayed on the lock screen",
-    ///          "type": "string"
-    ///        },
-    ///        "lock_screen_phone_number": {
-    ///          "description": "The phone number displayed on the lock screen",
-    ///          "type": "string"
-    ///        },
-    ///        "lost_mode_status": {
-    ///          "description": "The current status of Lost Mode",
-    ///          "type": "string",
-    ///          "enum": [
-    ///            "ENABLED",
-    ///            "DISABLED"
-    ///          ]
-    ///        },
-    ///        "sound_status": {
-    ///          "description": "The status of the Lost Mode sound",
-    ///          "type": "string",
-    ///          "enum": [
-    ///            "SUCCESS",
-    ///            "FAILED"
-    ///          ]
-    ///        },
-    ///        "sound_status_at": {
-    ///          "description": "When the sound status was last updated",
-    ///          "type": "string",
-    ///          "format": "date-time"
-    ///        }
-    ///      }
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdDetailsLostmodeResponse {
         ///The unique identifier of the device
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub device_id: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub lost_mode: ::std::option::Option<GetDevicesDeviceIdDetailsLostmodeResponseLostMode>,
     }
-    impl ::std::default::Default for GetDevicesDeviceIdDetailsLostmodeResponse {
-        fn default() -> Self {
-            Self {
-                device_id: Default::default(),
-                lost_mode: Default::default(),
-            }
-        }
-    }
     ///`GetDevicesDeviceIdDetailsLostmodeResponseLostMode`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "disable_status": {
-    ///      "description": "The status of disabling Lost Mode",
-    ///      "type": "string"
-    ///    },
-    ///    "disable_status_at": {
-    ///      "description": "When Lost Mode was disabled",
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    },
-    ///    "disabled_by": {
-    ///      "description": "The user who disabled Lost Mode",
-    ///      "type": "string"
-    ///    },
-    ///    "enable_status_at": {
-    ///      "description": "When Lost Mode was enabled",
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    },
-    ///    "enabled_by": {
-    ///      "description": "The user who enabled Lost Mode",
-    ///      "type": "string"
-    ///    },
-    ///    "last_location": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "latitude": {
-    ///          "description": "The latitude of the last known location",
-    ///          "type": "string"
-    ///        },
-    ///        "longitude": {
-    ///          "description": "The longitude of the last known location",
-    ///          "type": "string"
-    ///        }
-    ///      }
-    ///    },
-    ///    "last_location_at": {
-    ///      "description": "When the last location was recorded",
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    },
-    ///    "last_location_status": {
-    ///      "description": "The status of the last location update",
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "SUCCESS",
-    ///        "FAILED"
-    ///      ]
-    ///    },
-    ///    "last_location_status_at": {
-    ///      "description": "When the last location status was updated",
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    },
-    ///    "lock_screen_footnote": {
-    ///      "description": "The footnote displayed on the lock screen",
-    ///      "type": "string"
-    ///    },
-    ///    "lock_screen_message": {
-    ///      "description": "The message displayed on the lock screen",
-    ///      "type": "string"
-    ///    },
-    ///    "lock_screen_phone_number": {
-    ///      "description": "The phone number displayed on the lock screen",
-    ///      "type": "string"
-    ///    },
-    ///    "lost_mode_status": {
-    ///      "description": "The current status of Lost Mode",
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "ENABLED",
-    ///        "DISABLED"
-    ///      ]
-    ///    },
-    ///    "sound_status": {
-    ///      "description": "The status of the Lost Mode sound",
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "SUCCESS",
-    ///        "FAILED"
-    ///      ]
-    ///    },
-    ///    "sound_status_at": {
-    ///      "description": "When the sound status was last updated",
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdDetailsLostmodeResponseLostMode {
         ///The status of disabling Lost Mode
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub disable_status: ::std::option::Option<::std::string::String>,
         ///When Lost Mode was disabled
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub disable_status_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
         ///The user who disabled Lost Mode
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub disabled_by: ::std::option::Option<::std::string::String>,
         ///When Lost Mode was enabled
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub enable_status_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
         ///The user who enabled Lost Mode
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub enabled_by: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub last_location:
             ::std::option::Option<GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocation>,
         ///When the last location was recorded
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub last_location_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
         ///The status of the last location update
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub last_location_status: ::std::option::Option<
             GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocationStatus,
         >,
         ///When the last location status was updated
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub last_location_status_at:
             ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
         ///The footnote displayed on the lock screen
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub lock_screen_footnote: ::std::option::Option<::std::string::String>,
         ///The message displayed on the lock screen
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub lock_screen_message: ::std::option::Option<::std::string::String>,
         ///The phone number displayed on the lock screen
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub lock_screen_phone_number: ::std::option::Option<::std::string::String>,
         ///The current status of Lost Mode
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub lost_mode_status:
             ::std::option::Option<GetDevicesDeviceIdDetailsLostmodeResponseLostModeLostModeStatus>,
         ///The status of the Lost Mode sound
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub sound_status:
             ::std::option::Option<GetDevicesDeviceIdDetailsLostmodeResponseLostModeSoundStatus>,
         ///When the sound status was last updated
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub sound_status_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
     }
-    impl ::std::default::Default for GetDevicesDeviceIdDetailsLostmodeResponseLostMode {
-        fn default() -> Self {
-            Self {
-                disable_status: Default::default(),
-                disable_status_at: Default::default(),
-                disabled_by: Default::default(),
-                enable_status_at: Default::default(),
-                enabled_by: Default::default(),
-                last_location: Default::default(),
-                last_location_at: Default::default(),
-                last_location_status: Default::default(),
-                last_location_status_at: Default::default(),
-                lock_screen_footnote: Default::default(),
-                lock_screen_message: Default::default(),
-                lock_screen_phone_number: Default::default(),
-                lost_mode_status: Default::default(),
-                sound_status: Default::default(),
-                sound_status_at: Default::default(),
-            }
-        }
-    }
     ///`GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocation`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "latitude": {
-    ///      "description": "The latitude of the last known location",
-    ///      "type": "string"
-    ///    },
-    ///    "longitude": {
-    ///      "description": "The longitude of the last known location",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocation {
         ///The latitude of the last known location
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub latitude: ::std::option::Option<::std::string::String>,
         ///The longitude of the last known location
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub longitude: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocation {
-        fn default() -> Self {
-            Self {
-                latitude: Default::default(),
-                longitude: Default::default(),
-            }
-        }
-    }
     ///The status of the last location update
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "The status of the last location update",
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "SUCCESS",
-    ///    "FAILED"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -1200,16 +345,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocationStatus
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetDevicesDeviceIdDetailsLostmodeResponseLostModeLastLocationStatus
     {
@@ -1221,20 +356,6 @@ pub mod types {
         }
     }
     ///The current status of Lost Mode
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "The current status of Lost Mode",
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "ENABLED",
-    ///    "DISABLED"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -1279,16 +400,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetDevicesDeviceIdDetailsLostmodeResponseLostModeLostModeStatus
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetDevicesDeviceIdDetailsLostmodeResponseLostModeLostModeStatus
     {
@@ -1300,20 +411,6 @@ pub mod types {
         }
     }
     ///The status of the Lost Mode sound
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "The status of the Lost Mode sound",
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "SUCCESS",
-    ///    "FAILED"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -1358,16 +455,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetDevicesDeviceIdDetailsLostmodeResponseLostModeSoundStatus
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetDevicesDeviceIdDetailsLostmodeResponseLostModeSoundStatus
     {
@@ -1379,215 +466,42 @@ pub mod types {
         }
     }
     ///`GetDevicesDeviceIdDetailsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdDetailsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdDetailsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdLibraryItemsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdLibraryItemsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdLibraryItemsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdNotesNoteIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdNotesNoteIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdNotesNoteIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdNotesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdNotesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdNotesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdParametersResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdParametersResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdParametersResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetDevicesDeviceIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetDevicesDeviceIdSecretsBypasscodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "device_based_albc",
-    ///    "user_based_albc"
-    ///  ],
-    ///  "properties": {
-    ///    "device_based_albc": {
-    ///      "description": "The device-based Activation Lock bypass code for when Activation Lock is enabled by the MDM server",
-    ///      "examples": [
-    ///        "A00M6-04XTY-YDMG-JNTE-EMZ3-FTJ5"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "user_based_albc": {
-    ///      "description": "The user-based Activation Lock bypass code for when Activation Lock is enabled using a personal Apple ID and Find My",
-    ///      "examples": [
-    ///        "A00M6-04XTY-YDMG-JNTE-EMZ3-FTJ5"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct GetDevicesDeviceIdSecretsBypasscodeResponse {
         ///The device-based Activation Lock bypass code for when Activation Lock is enabled by the MDM server
@@ -1596,1553 +510,304 @@ pub mod types {
         pub user_based_albc: ::std::string::String,
     }
     ///`GetDevicesDeviceIdSecretsFilevaultkeyResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdSecretsFilevaultkeyResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdSecretsFilevaultkeyResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdSecretsRecoverypasswordResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdSecretsRecoverypasswordResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdSecretsRecoverypasswordResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdSecretsUnlockpinResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdSecretsUnlockpinResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdSecretsUnlockpinResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesDeviceIdStatusResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesDeviceIdStatusResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesDeviceIdStatusResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetDevicesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetDevicesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetDevicesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdeAdeTokenIdDevicesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdeAdeTokenIdDevicesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdeAdeTokenIdDevicesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdeAdeTokenIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdeAdeTokenIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdeAdeTokenIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdeDevicesDeviceIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdeDevicesDeviceIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdeDevicesDeviceIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdeDevicesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdeDevicesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdeDevicesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdePublicKeyResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdePublicKeyResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdePublicKeyResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetIntegrationsAppleAdeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetIntegrationsAppleAdeResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetIntegrationsAppleAdeResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomProfilesLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomProfilesLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomProfilesLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomProfilesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomProfilesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomProfilesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomScriptsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomScriptsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomScriptsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryCustomScriptsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryCustomScriptsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryCustomScriptsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryIpaAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryIpaAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryIpaAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryIpaAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryIpaAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryIpaAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryIpaAppsUploadPendingUploadIdStatusResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryIpaAppsUploadPendingUploadIdStatusResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryIpaAppsUploadPendingUploadIdStatusResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryLibraryItemsLibraryItemIdActivityResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryLibraryItemsLibraryItemIdActivityResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryLibraryItemsLibraryItemIdActivityResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetLibraryLibraryItemsLibraryItemIdStatusResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetLibraryLibraryItemsLibraryItemIdStatusResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetLibraryLibraryItemsLibraryItemIdStatusResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismActivationLockResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismActivationLockResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismActivationLockResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismApplicationFirewallResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismApplicationFirewallResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismApplicationFirewallResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismCellularResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismCellularResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismCellularResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismCertificatesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismCertificatesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismCertificatesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismCountResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismCountResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismCountResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismDesktopAndScreensaverResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismDesktopAndScreensaverResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismDesktopAndScreensaverResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismDeviceInformationResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismDeviceInformationResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismDeviceInformationResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismExportExportIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismExportExportIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismExportExportIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismFilevaultResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismFilevaultResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismFilevaultResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismGatekeeperAndXprotectResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismGatekeeperAndXprotectResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismGatekeeperAndXprotectResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismInstalledProfilesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismInstalledProfilesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismInstalledProfilesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismKernelExtensionsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismKernelExtensionsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismKernelExtensionsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismLaunchAgentsAndDaemonsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismLaunchAgentsAndDaemonsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismLaunchAgentsAndDaemonsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismLocalUsersResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismLocalUsersResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismLocalUsersResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismStartupSettingsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismStartupSettingsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismStartupSettingsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismSystemExtensionsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismSystemExtensionsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismSystemExtensionsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetPrismTransparencyDatabaseResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetPrismTransparencyDatabaseResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetPrismTransparencyDatabaseResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetSelfServiceCategoriesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetSelfServiceCategoriesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetSelfServiceCategoriesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetSettingsLicensingResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "counts": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "computers_count": {
-    ///          "examples": [
-    ///            8
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "ios_count": {
-    ///          "examples": [
-    ///            0
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "ipados_count": {
-    ///          "examples": [
-    ///            1
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "macos_count": {
-    ///          "examples": [
-    ///            7
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "tvos_count": {
-    ///          "examples": [
-    ///            0
-    ///          ],
-    ///          "type": "integer"
-    ///        }
-    ///      }
-    ///    },
-    ///    "limits": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "max_devices": {
-    ///          "examples": [
-    ///            10
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "max_devices_per_platform": {
-    ///          "type": "object",
-    ///          "properties": {
-    ///            "ios_ipados": {
-    ///              "examples": [
-    ///                0
-    ///              ],
-    ///              "type": "integer"
-    ///            },
-    ///            "macos": {
-    ///              "examples": [
-    ///                0
-    ///              ],
-    ///              "type": "integer"
-    ///            }
-    ///          }
-    ///        },
-    ///        "plan_type": {
-    ///          "examples": [
-    ///            "single_limit"
-    ///          ],
-    ///          "type": "string"
-    ///        }
-    ///      }
-    ///    },
-    ///    "tenantOverLicenseLimit": {
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetSettingsLicensingResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub counts: ::std::option::Option<GetSettingsLicensingResponseCounts>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub limits: ::std::option::Option<GetSettingsLicensingResponseLimits>,
         #[serde(
             rename = "tenantOverLicenseLimit",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub tenant_over_license_limit: ::std::option::Option<bool>,
     }
-    impl ::std::default::Default for GetSettingsLicensingResponse {
-        fn default() -> Self {
-            Self {
-                counts: Default::default(),
-                limits: Default::default(),
-                tenant_over_license_limit: Default::default(),
-            }
-        }
-    }
     ///`GetSettingsLicensingResponseCounts`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "computers_count": {
-    ///      "examples": [
-    ///        8
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "ios_count": {
-    ///      "examples": [
-    ///        0
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "ipados_count": {
-    ///      "examples": [
-    ///        1
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "macos_count": {
-    ///      "examples": [
-    ///        7
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "tvos_count": {
-    ///      "examples": [
-    ///        0
-    ///      ],
-    ///      "type": "integer"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetSettingsLicensingResponseCounts {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub computers_count: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub ios_count: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub ipados_count: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub macos_count: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub tvos_count: ::std::option::Option<i64>,
     }
-    impl ::std::default::Default for GetSettingsLicensingResponseCounts {
-        fn default() -> Self {
-            Self {
-                computers_count: Default::default(),
-                ios_count: Default::default(),
-                ipados_count: Default::default(),
-                macos_count: Default::default(),
-                tvos_count: Default::default(),
-            }
-        }
-    }
     ///`GetSettingsLicensingResponseLimits`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "max_devices": {
-    ///      "examples": [
-    ///        10
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "max_devices_per_platform": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "ios_ipados": {
-    ///          "examples": [
-    ///            0
-    ///          ],
-    ///          "type": "integer"
-    ///        },
-    ///        "macos": {
-    ///          "examples": [
-    ///            0
-    ///          ],
-    ///          "type": "integer"
-    ///        }
-    ///      }
-    ///    },
-    ///    "plan_type": {
-    ///      "examples": [
-    ///        "single_limit"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetSettingsLicensingResponseLimits {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub max_devices: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub max_devices_per_platform:
             ::std::option::Option<GetSettingsLicensingResponseLimitsMaxDevicesPerPlatform>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub plan_type: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetSettingsLicensingResponseLimits {
-        fn default() -> Self {
-            Self {
-                max_devices: Default::default(),
-                max_devices_per_platform: Default::default(),
-                plan_type: Default::default(),
-            }
-        }
-    }
     ///`GetSettingsLicensingResponseLimitsMaxDevicesPerPlatform`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "ios_ipados": {
-    ///      "examples": [
-    ///        0
-    ///      ],
-    ///      "type": "integer"
-    ///    },
-    ///    "macos": {
-    ///      "examples": [
-    ///        0
-    ///      ],
-    ///      "type": "integer"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetSettingsLicensingResponseLimitsMaxDevicesPerPlatform {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub ios_ipados: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub macos: ::std::option::Option<i64>,
     }
-    impl ::std::default::Default for GetSettingsLicensingResponseLimitsMaxDevicesPerPlatform {
-        fn default() -> Self {
-            Self {
-                ios_ipados: Default::default(),
-                macos: Default::default(),
-            }
-        }
-    }
     ///`GetTagsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetTagsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetTagsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetThreatDetailsClassification`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "malware",
-    ///    "pup"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -3185,14 +850,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for GetThreatDetailsClassification {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for GetThreatDetailsClassification {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -3202,54 +859,12 @@ pub mod types {
         }
     }
     ///`GetThreatDetailsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetThreatDetailsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetThreatDetailsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetThreatDetailsSortBy`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "threat_name",
-    ///    "classification",
-    ///    "device_name",
-    ///    "process_name",
-    ///    "process_owner",
-    ///    "detection_date",
-    ///    "status"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -3312,14 +927,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for GetThreatDetailsSortBy {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for GetThreatDetailsSortBy {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -3329,20 +936,6 @@ pub mod types {
         }
     }
     ///`GetThreatDetailsStatus`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "quarantined",
-    ///    "not_quarantined",
-    ///    "released"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -3389,14 +982,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for GetThreatDetailsStatus {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for GetThreatDetailsStatus {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -3406,397 +991,71 @@ pub mod types {
         }
     }
     ///`GetUsersResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "examples": [
-    ///    {
-    ///      "next": "https://accuhive.kandji.io/api/v1/users?cursor=cD0yOTE0Mw%3D%3D",
-    ///      "previous": null,
-    ///      "results": [
-    ///        {
-    ///          "active": true,
-    ///          "archived": false,
-    ///          "created_at": "2024-09-06T21:00:04.304248Z",
-    ///          "department": null,
-    ///          "deprecated_user_id": "29360",
-    ///          "device_count": 2,
-    ///          "email": "test_user_01@accuhive.io",
-    ///          "id": "69c009ca-1f78-4bdf-bb93-08d6d39041db",
-    ///          "integration": {
-    ///            "id": 634,
-    ///            "name": "accuhive",
-    ///            "type": "office365",
-    ///            "uuid": "f7461096-4ef9-43aa-88e9-ca1967ba0b38"
-    ///          },
-    ///          "job_title": null,
-    ///          "name": "test_user_01",
-    ///          "updated_at": "2024-09-06T21:00:04.304280Z"
-    ///        },
-    ///        {
-    ///          "active": true,
-    ///          "archived": false,
-    ///          "created_at": "2024-09-06T17:00:04.503800Z",
-    ///          "department": null,
-    ///          "deprecated_user_id": "29359",
-    ///          "device_count": 0,
-    ///          "email": "test_user_02@accuhive.io",
-    ///          "id": "adacf177-fbc2-4485-be26-05d8d965a8a6",
-    ///          "integration": {
-    ///            "id": 634,
-    ///            "name": "accuhive",
-    ///            "type": "office365",
-    ///            "uuid": "f7461096-4ef9-43aa-88e9-ca1967ba0b38"
-    ///          },
-    ///          "job_title": null,
-    ///          "name": "test_user_02",
-    ///          "updated_at": "2024-09-06T17:00:04.503814Z"
-    ///        }
-    ///      ]
-    ///    }
-    ///  ],
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "next": {
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "previous": {
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "results": {
-    ///      "type": "array",
-    ///      "items": {
-    ///        "type": "object",
-    ///        "properties": {
-    ///          "active": {
-    ///            "type": "boolean"
-    ///          },
-    ///          "archived": {
-    ///            "type": "boolean"
-    ///          },
-    ///          "created_at": {
-    ///            "type": "string",
-    ///            "format": "date-time"
-    ///          },
-    ///          "department": {
-    ///            "type": [
-    ///              "string",
-    ///              "null"
-    ///            ]
-    ///          },
-    ///          "deprecated_user_id": {
-    ///            "type": "string"
-    ///          },
-    ///          "device_count": {
-    ///            "type": "integer"
-    ///          },
-    ///          "email": {
-    ///            "type": "string"
-    ///          },
-    ///          "id": {
-    ///            "type": "string"
-    ///          },
-    ///          "integration": {
-    ///            "type": "object",
-    ///            "properties": {
-    ///              "id": {
-    ///                "type": "integer"
-    ///              },
-    ///              "name": {
-    ///                "type": "string"
-    ///              },
-    ///              "type": {
-    ///                "type": "string"
-    ///              },
-    ///              "uuid": {
-    ///                "type": "string"
-    ///              }
-    ///            }
-    ///          },
-    ///          "job_title": {
-    ///            "type": [
-    ///              "string",
-    ///              "null"
-    ///            ]
-    ///          },
-    ///          "name": {
-    ///            "type": "string"
-    ///          },
-    ///          "updated_at": {
-    ///            "type": "string",
-    ///            "format": "date-time"
-    ///          }
-    ///        }
-    ///      }
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetUsersResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub next: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub previous: ::std::option::Option<::std::string::String>,
         #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
         pub results: ::std::vec::Vec<GetUsersResponseResultsItem>,
     }
-    impl ::std::default::Default for GetUsersResponse {
-        fn default() -> Self {
-            Self {
-                next: Default::default(),
-                previous: Default::default(),
-                results: Default::default(),
-            }
-        }
-    }
     ///`GetUsersResponseResultsItem`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "active": {
-    ///      "type": "boolean"
-    ///    },
-    ///    "archived": {
-    ///      "type": "boolean"
-    ///    },
-    ///    "created_at": {
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    },
-    ///    "department": {
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "deprecated_user_id": {
-    ///      "type": "string"
-    ///    },
-    ///    "device_count": {
-    ///      "type": "integer"
-    ///    },
-    ///    "email": {
-    ///      "type": "string"
-    ///    },
-    ///    "id": {
-    ///      "type": "string"
-    ///    },
-    ///    "integration": {
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "id": {
-    ///          "type": "integer"
-    ///        },
-    ///        "name": {
-    ///          "type": "string"
-    ///        },
-    ///        "type": {
-    ///          "type": "string"
-    ///        },
-    ///        "uuid": {
-    ///          "type": "string"
-    ///        }
-    ///      }
-    ///    },
-    ///    "job_title": {
-    ///      "type": [
-    ///        "string",
-    ///        "null"
-    ///      ]
-    ///    },
-    ///    "name": {
-    ///      "type": "string"
-    ///    },
-    ///    "updated_at": {
-    ///      "type": "string",
-    ///      "format": "date-time"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetUsersResponseResultsItem {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub archived: ::std::option::Option<bool>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub created_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub department: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub deprecated_user_id: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub device_count: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub email: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub id: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub integration: ::std::option::Option<GetUsersResponseResultsItemIntegration>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub job_title: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub updated_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
     }
-    impl ::std::default::Default for GetUsersResponseResultsItem {
-        fn default() -> Self {
-            Self {
-                active: Default::default(),
-                archived: Default::default(),
-                created_at: Default::default(),
-                department: Default::default(),
-                deprecated_user_id: Default::default(),
-                device_count: Default::default(),
-                email: Default::default(),
-                id: Default::default(),
-                integration: Default::default(),
-                job_title: Default::default(),
-                name: Default::default(),
-                updated_at: Default::default(),
-            }
-        }
-    }
     ///`GetUsersResponseResultsItemIntegration`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "id": {
-    ///      "type": "integer"
-    ///    },
-    ///    "name": {
-    ///      "type": "string"
-    ///    },
-    ///    "type": {
-    ///      "type": "string"
-    ///    },
-    ///    "uuid": {
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetUsersResponseResultsItemIntegration {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub id: ::std::option::Option<i64>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
         #[serde(
             rename = "type",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub type_: ::std::option::Option<::std::string::String>,
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub uuid: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetUsersResponseResultsItemIntegration {
-        fn default() -> Self {
-            Self {
-                id: Default::default(),
-                name: Default::default(),
-                type_: Default::default(),
-                uuid: Default::default(),
-            }
-        }
-    }
     ///`GetVulnerabilityManagementDetectionsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetVulnerabilityManagementDetectionsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetVulnerabilityManagementDetectionsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetVulnerabilityManagementVulnerabilitiesCveIdDevicesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetVulnerabilityManagementVulnerabilitiesCveIdDevicesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetVulnerabilityManagementVulnerabilitiesCveIdDevicesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetVulnerabilityManagementVulnerabilitiesCveIdDevicesSortBy`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "name",
-    ///    "detection_datetime"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -3839,16 +1098,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetVulnerabilityManagementVulnerabilitiesCveIdDevicesSortBy
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetVulnerabilityManagementVulnerabilitiesCveIdDevicesSortBy
     {
@@ -3860,79 +1109,18 @@ pub mod types {
         }
     }
     ///`GetVulnerabilityManagementVulnerabilitiesCveIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetVulnerabilityManagementVulnerabilitiesCveIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for GetVulnerabilityManagementVulnerabilitiesCveIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareSortBy`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "software",
-    ///    "detection_datetime"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -3977,16 +1165,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareSortBy
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetVulnerabilityManagementVulnerabilitiesCveIdSoftwareSortBy
     {
@@ -3998,55 +1176,12 @@ pub mod types {
         }
     }
     ///`GetVulnerabilityManagementVulnerabilitiesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct GetVulnerabilityManagementVulnerabilitiesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for GetVulnerabilityManagementVulnerabilitiesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`GetVulnerabilityManagementVulnerabilitiesSortBy`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "age",
-    ///    "cve_id",
-    ///    "cvss_score",
-    ///    "device_count",
-    ///    "known_exploit",
-    ///    "software",
-    ///    "severity",
-    ///    "status"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -4113,16 +1248,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for GetVulnerabilityManagementVulnerabilitiesSortBy
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for GetVulnerabilityManagementVulnerabilitiesSortBy
     {
@@ -4134,620 +1259,164 @@ pub mod types {
         }
     }
     ///`PatchBlueprintsBlueprintIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "color": {
-    ///      "description": "Update the color of the Blueprint icon. A list of possible color codes can be found at https://github.com/kandji-inc/support/wiki/Blueprint-API---Color-Codes. Color will be ignored for the map type.",
-    ///      "type": "string"
-    ///    },
-    ///    "description": {
-    ///      "description": "Update the description of the Blueprint",
-    ///      "type": "string"
-    ///    },
-    ///    "enrollment_code.code": {
-    ///      "description": "Update the enrollment code of the Blueprint",
-    ///      "type": "string"
-    ///    },
-    ///    "enrollment_code.is_active": {
-    ///      "description": "Disable the Blueprint for manual device enrollment from the enrollment portal",
-    ///      "type": "boolean"
-    ///    },
-    ///    "icon": {
-    ///      "description": "Update the Blueprint icon. A list of possible icon codes can be found at https://github.com/kandji-inc/support/wiki/Blueprint-API-Icon-Codes. Icon will be ignored for the map type.",
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "Update the name of the Blueprint",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchBlueprintsBlueprintIdBody {
         ///Update the color of the Blueprint icon. A list of possible color codes can be found at https://github.com/kandji-inc/support/wiki/Blueprint-API---Color-Codes. Color will be ignored for the map type.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub color: ::std::option::Option<::std::string::String>,
         ///Update the description of the Blueprint
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub description: ::std::option::Option<::std::string::String>,
         ///Update the enrollment code of the Blueprint
         #[serde(
             rename = "enrollment_code.code",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub enrollment_code_code: ::std::option::Option<::std::string::String>,
         ///Disable the Blueprint for manual device enrollment from the enrollment portal
         #[serde(
             rename = "enrollment_code.is_active",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub enrollment_code_is_active: ::std::option::Option<bool>,
         ///Update the Blueprint icon. A list of possible icon codes can be found at https://github.com/kandji-inc/support/wiki/Blueprint-API-Icon-Codes. Icon will be ignored for the map type.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub icon: ::std::option::Option<::std::string::String>,
         ///Update the name of the Blueprint
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchBlueprintsBlueprintIdBody {
-        fn default() -> Self {
-            Self {
-                color: Default::default(),
-                description: Default::default(),
-                enrollment_code_code: Default::default(),
-                enrollment_code_is_active: Default::default(),
-                icon: Default::default(),
-                name: Default::default(),
-            }
-        }
-    }
     ///`PatchBlueprintsBlueprintIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchBlueprintsBlueprintIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchBlueprintsBlueprintIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PatchDevicesDeviceIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "asset_tag": {
-    ///      "description": "The asset tag for the device. Can be set to null to clear the asset tag.",
-    ///      "type": "string"
-    ///    },
-    ///    "blueprint_id": {
-    ///      "description": "The blueprint ID to assign to the device.",
-    ///      "type": "string"
-    ///    },
-    ///    "tags": {
-    ///      "description": "Array of tag names to assign to the device. Can be set to [] to clear all tags.",
-    ///      "type": "array",
-    ///      "items": {
-    ///        "type": "string"
-    ///      }
-    ///    },
-    ///    "user": {
-    ///      "description": "The user ID (UUID or deprecated integer value). Can be set to null to clear the assigned user.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchDevicesDeviceIdBody {
         ///The asset tag for the device. Can be set to null to clear the asset tag.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub asset_tag: ::std::option::Option<::std::string::String>,
         ///The blueprint ID to assign to the device.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub blueprint_id: ::std::option::Option<::std::string::String>,
         ///Array of tag names to assign to the device. Can be set to [] to clear all tags.
         #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
         pub tags: ::std::vec::Vec<::std::string::String>,
         ///The user ID (UUID or deprecated integer value). Can be set to null to clear the assigned user.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub user: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchDevicesDeviceIdBody {
-        fn default() -> Self {
-            Self {
-                asset_tag: Default::default(),
-                blueprint_id: Default::default(),
-                tags: Default::default(),
-                user: Default::default(),
-            }
-        }
-    }
     ///`PatchDevicesDeviceIdNotesNoteIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "content"
-    ///  ],
-    ///  "properties": {
-    ///    "content": {
-    ///      "description": "The updated content of the device note.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PatchDevicesDeviceIdNotesNoteIdBody {
         ///The updated content of the device note.
         pub content: ::std::string::String,
     }
     ///`PatchDevicesDeviceIdNotesNoteIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchDevicesDeviceIdNotesNoteIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchDevicesDeviceIdNotesNoteIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchDevicesDeviceIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchDevicesDeviceIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchDevicesDeviceIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchIntegrationsAppleAdeAdeTokenIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchIntegrationsAppleAdeAdeTokenIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchIntegrationsAppleAdeAdeTokenIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchIntegrationsAppleAdeDevicesDeviceIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchIntegrationsAppleAdeDevicesDeviceIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchIntegrationsAppleAdeDevicesDeviceIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchLibraryCustomAppsLibraryItemIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the custom app is active.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "audit_script": {
-    ///      "description": "Optional audit script for the custom app.",
-    ///      "type": "string"
-    ///    },
-    ///    "file_key": {
-    ///      "description": "The S3 key used to upload the file",
-    ///      "type": "string"
-    ///    },
-    ///    "install_enforcement": {
-    ///      "description": "Options are install_once, continuously_enforce, no_enforcement",
-    ///      "type": "string"
-    ///    },
-    ///    "install_type": {
-    ///      "description": "Options are package, zip, image",
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "The name for this Custom App",
-    ///      "type": "string"
-    ///    },
-    ///    "postinstall_script": {
-    ///      "description": "Optional postinstall script.",
-    ///      "type": "string"
-    ///    },
-    ///    "preinstall_script": {
-    ///      "description": "Optional preinstall script.",
-    ///      "type": "string"
-    ///    },
-    ///    "restart": {
-    ///      "description": "Whether to restart after installation.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "unzip_location": {
-    ///      "description": "Optional unzip location for the custom app.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryCustomAppsLibraryItemIdBody {
         ///Whether the custom app is active.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///Optional audit script for the custom app.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub audit_script: ::std::option::Option<::std::string::String>,
         ///The S3 key used to upload the file
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub file_key: ::std::option::Option<::std::string::String>,
         ///Options are install_once, continuously_enforce, no_enforcement
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub install_enforcement: ::std::option::Option<::std::string::String>,
         ///Options are package, zip, image
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub install_type: ::std::option::Option<::std::string::String>,
         ///The name for this Custom App
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
         ///Optional postinstall script.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub postinstall_script: ::std::option::Option<::std::string::String>,
         ///Optional preinstall script.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub preinstall_script: ::std::option::Option<::std::string::String>,
         ///Whether to restart after installation.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub restart: ::std::option::Option<bool>,
         ///Optional unzip location for the custom app.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub unzip_location: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchLibraryCustomAppsLibraryItemIdBody {
-        fn default() -> Self {
-            Self {
-                active: Default::default(),
-                audit_script: Default::default(),
-                file_key: Default::default(),
-                install_enforcement: Default::default(),
-                install_type: Default::default(),
-                name: Default::default(),
-                postinstall_script: Default::default(),
-                preinstall_script: Default::default(),
-                restart: Default::default(),
-                unzip_location: Default::default(),
-            }
-        }
-    }
     ///`PatchLibraryCustomAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryCustomAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchLibraryCustomAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchLibraryCustomProfilesLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryCustomProfilesLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchLibraryCustomProfilesLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PatchLibraryCustomScriptsLibraryItemIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the script is active",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "execution_frequency": {
-    ///      "description": "How often the script should be executed",
-    ///      "examples": [
-    ///        "once"
-    ///      ],
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "once",
-    ///        "every_15_min",
-    ///        "every_day",
-    ///        "no_enforcement"
-    ///      ]
-    ///    },
-    ///    "name": {
-    ///      "description": "The name of the custom script",
-    ///      "examples": [
-    ///        "updated_custom_script"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "remediation_script": {
-    ///      "description": "Optional remediation script to run if the main script fails",
-    ///      "examples": [
-    ///        "echo \"goodbye\""
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "restart": {
-    ///      "description": "Whether to restart the device after script execution",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "script": {
-    ///      "description": "The script content to execute",
-    ///      "examples": [
-    ///        "echo \"hi, hello world!\""
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "self_service_category_id": {
-    ///      "description": "The ID of the self service category (from List Self Service Categories endpoint)",
-    ///      "examples": [
-    ///        "e6f6d5b4-0659-4b37-872c-5471115d453b"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "self_service_recommended": {
-    ///      "description": "Whether this script is recommended in self service",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "show_in_self_service": {
-    ///      "description": "Whether to show this script in self service",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryCustomScriptsLibraryItemIdBody {
         ///Whether the script is active
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///How often the script should be executed
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub execution_frequency:
             ::std::option::Option<PatchLibraryCustomScriptsLibraryItemIdBodyExecutionFrequency>,
         ///The name of the custom script
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
         ///Optional remediation script to run if the main script fails
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub remediation_script: ::std::option::Option<::std::string::String>,
         ///Whether to restart the device after script execution
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub restart: ::std::option::Option<bool>,
         ///The script content to execute
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub script: ::std::option::Option<::std::string::String>,
         ///The ID of the self service category (from List Self Service Categories endpoint)
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub self_service_category_id: ::std::option::Option<::std::string::String>,
         ///Whether this script is recommended in self service
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub self_service_recommended: ::std::option::Option<bool>,
         ///Whether to show this script in self service
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub show_in_self_service: ::std::option::Option<bool>,
     }
-    impl ::std::default::Default for PatchLibraryCustomScriptsLibraryItemIdBody {
-        fn default() -> Self {
-            Self {
-                active: Default::default(),
-                execution_frequency: Default::default(),
-                name: Default::default(),
-                remediation_script: Default::default(),
-                restart: Default::default(),
-                script: Default::default(),
-                self_service_category_id: Default::default(),
-                self_service_recommended: Default::default(),
-                show_in_self_service: Default::default(),
-            }
-        }
-    }
     ///How often the script should be executed
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "How often the script should be executed",
-    ///  "examples": [
-    ///    "once"
-    ///  ],
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "once",
-    ///    "every_15_min",
-    ///    "every_day",
-    ///    "no_enforcement"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -4800,16 +1469,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for PatchLibraryCustomScriptsLibraryItemIdBodyExecutionFrequency
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for PatchLibraryCustomScriptsLibraryItemIdBodyExecutionFrequency
     {
@@ -4821,326 +1480,78 @@ pub mod types {
         }
     }
     ///`PatchLibraryCustomScriptsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryCustomScriptsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PatchLibraryCustomScriptsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PatchLibraryIpaAppsLibraryItemIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the app is active",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "file_key": {
-    ///      "description": "The file key generated from the Upload In-House App to S3 endpoint",
-    ///      "examples": [
-    ///        "companies/companies/d934a231-e183-4951-b0a0-763e20572c1d/library/ipa_apps/test_app_18cf0dfc.ipa"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "Name of your Library Item",
-    ///      "examples": [
-    ///        "Name of your Library Item here"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "runs_on_ipad": {
-    ///      "description": "Whether the app runs on iPad",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "runs_on_iphone": {
-    ///      "description": "Whether the app runs on iPhone",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "runs_on_tv": {
-    ///      "description": "Whether the app runs on Apple TV",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryIpaAppsLibraryItemIdBody {
         ///Whether the app is active
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///The file key generated from the Upload In-House App to S3 endpoint
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub file_key: ::std::option::Option<::std::string::String>,
         ///Name of your Library Item
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub name: ::std::option::Option<::std::string::String>,
         ///Whether the app runs on iPad
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_ipad: ::std::option::Option<bool>,
         ///Whether the app runs on iPhone
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_iphone: ::std::option::Option<bool>,
         ///Whether the app runs on Apple TV
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_tv: ::std::option::Option<bool>,
     }
-    impl ::std::default::Default for PatchLibraryIpaAppsLibraryItemIdBody {
-        fn default() -> Self {
-            Self {
-                active: Default::default(),
-                file_key: Default::default(),
-                name: Default::default(),
-                runs_on_ipad: Default::default(),
-                runs_on_iphone: Default::default(),
-                runs_on_tv: Default::default(),
-            }
-        }
-    }
     ///`PatchLibraryIpaAppsLibraryItemIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchLibraryIpaAppsLibraryItemIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchLibraryIpaAppsLibraryItemIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PatchTagsTagIdBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "name": {
-    ///      "description": "The new name for the tag",
-    ///      "examples": [
-    ///        "accuhive_02"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PatchTagsTagIdBody {
         ///The new name for the tag
         pub name: ::std::string::String,
     }
     ///`PatchTagsTagIdResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PatchTagsTagIdResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PatchTagsTagIdResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostBlueprintsBlueprintIdAssignLibraryItemBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "library_item_id"
-    ///  ],
-    ///  "properties": {
-    ///    "assignment_node_id": {
-    ///      "description": "The assignment node ID for maps. Not required for classic blueprints or maps without conditional logic. Example: `node-123`",
-    ///      "type": "string"
-    ///    },
-    ///    "library_item_id": {
-    ///      "description": "The unique identifier of the library item to assign. Example: `12345678-1234-1234-1234-123456789012`",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostBlueprintsBlueprintIdAssignLibraryItemBody {
         ///The assignment node ID for maps. Not required for classic blueprints or maps without conditional logic. Example: `node-123`
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub assignment_node_id: ::std::option::Option<::std::string::String>,
         ///The unique identifier of the library item to assign. Example: `12345678-1234-1234-1234-123456789012`
         pub library_item_id: ::std::string::String,
     }
     ///`PostBlueprintsBlueprintIdAssignLibraryItemResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostBlueprintsBlueprintIdAssignLibraryItemResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostBlueprintsBlueprintIdAssignLibraryItemResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostBlueprintsBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "enrollment_code.is_active",
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "color": {
-    ///      "description": "Optional color for the Blueprint.",
-    ///      "type": "string"
-    ///    },
-    ///    "description": {
-    ///      "description": "Optional description for the Blueprint.",
-    ///      "type": "string"
-    ///    },
-    ///    "enrollment_code.code": {
-    ///      "description": "The enrollment code for the Blueprint. If not provided, will be randomly generated.",
-    ///      "type": "string"
-    ///    },
-    ///    "enrollment_code.is_active": {
-    ///      "description": "Enable or disable the Blueprint for manual device enrollment.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "icon": {
-    ///      "description": "Optional icon for the Blueprint.",
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "The name of the Blueprint. Must be unique.",
-    ///      "type": "string"
-    ///    },
-    ///    "type": {
-    ///      "description": "The type of blueprint. Use 'map' for Assignment Map blueprints.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostBlueprintsBody {
         ///Optional color for the Blueprint.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub color: ::std::option::Option<::std::string::String>,
         ///Optional description for the Blueprint.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub description: ::std::option::Option<::std::string::String>,
         ///The enrollment code for the Blueprint. If not provided, will be randomly generated.
         #[serde(
             rename = "enrollment_code.code",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub enrollment_code_code: ::std::option::Option<::std::string::String>,
@@ -5148,620 +1559,180 @@ pub mod types {
         #[serde(rename = "enrollment_code.is_active")]
         pub enrollment_code_is_active: bool,
         ///Optional icon for the Blueprint.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub icon: ::std::option::Option<::std::string::String>,
         ///The name of the Blueprint. Must be unique.
         pub name: ::std::string::String,
         ///The type of blueprint. Use 'map' for Assignment Map blueprints.
         #[serde(
             rename = "type",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub type_: ::std::option::Option<::std::string::String>,
     }
     ///`PostBlueprintsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostBlueprintsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostBlueprintsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionBlankpushResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionBlankpushResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionBlankpushResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionClearpasscodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionClearpasscodeResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionClearpasscodeResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionDailycheckinResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "message": {
-    ///      "description": "Success message",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionDailycheckinResponse {
         ///Success message
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub message: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionDailycheckinResponse {
-        fn default() -> Self {
-            Self {
-                message: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionDeleteuserBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "DeleteAllUsers": {
-    ///      "description": "Delete all users on the device",
-    ///      "type": "boolean"
-    ///    },
-    ///    "ForceDeletion": {
-    ///      "description": "Force deletion of the user",
-    ///      "type": "boolean"
-    ///    },
-    ///    "UserName": {
-    ///      "description": "Username of the user to delete",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionDeleteuserBody {
         ///Delete all users on the device
         #[serde(
             rename = "DeleteAllUsers",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub delete_all_users: ::std::option::Option<bool>,
         ///Force deletion of the user
         #[serde(
             rename = "ForceDeletion",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub force_deletion: ::std::option::Option<bool>,
         ///Username of the user to delete
         #[serde(
             rename = "UserName",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub user_name: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionDeleteuserBody {
-        fn default() -> Self {
-            Self {
-                delete_all_users: Default::default(),
-                force_deletion: Default::default(),
-                user_name: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionDisablelostmodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionDisablelostmodeResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionDisablelostmodeResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionEnablelostmodeBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "Footnote": {
-    ///      "description": "Footnote text to display on the lock screen",
-    ///      "type": "string"
-    ///    },
-    ///    "Message": {
-    ///      "description": "Lock screen message to display on the device",
-    ///      "type": "string"
-    ///    },
-    ///    "PhoneNumber": {
-    ///      "description": "Phone number to display on the lock screen",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionEnablelostmodeBody {
         ///Footnote text to display on the lock screen
         #[serde(
             rename = "Footnote",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub footnote: ::std::option::Option<::std::string::String>,
         ///Lock screen message to display on the device
         #[serde(
             rename = "Message",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub message: ::std::option::Option<::std::string::String>,
         ///Phone number to display on the lock screen
         #[serde(
             rename = "PhoneNumber",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub phone_number: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionEnablelostmodeBody {
-        fn default() -> Self {
-            Self {
-                footnote: Default::default(),
-                message: Default::default(),
-                phone_number: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionEnablelostmodeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionEnablelostmodeResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionEnablelostmodeResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionEraseBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "DisallowProximitySetup": {
-    ///      "description": "If true, disable Proximity Setup on the next reboot and skip the pane in Setup Assistant. This value is available in iOS 11 and later. Prior to iOS 14, don't use this option with any other option. Default: false",
-    ///      "type": "boolean"
-    ///    },
-    ///    "PIN": {
-    ///      "description": "The six-character PIN for Find My. This value is available in macOS 10.8 and later. Note: This value will be ignored for iOS, iPadOS, and tvOS devices.",
-    ///      "type": "string"
-    ///    },
-    ///    "PreserveDataPlan": {
-    ///      "description": "If true, preserve the data plan on an iPhone or iPad with eSIM functionality, if one exists. This value is available in iOS 11 and later. Default: true",
-    ///      "type": "boolean"
-    ///    },
-    ///    "ReturnToService": {
-    ///      "description": "(iOS 17 and later and iPadOS 17 and later and with Shared iPad) When sending the erase device command to mobile devices, use this key to enable Return to Service. Include an optional Wi-Fi payload ProfileId to allow the device to connect to a Wi-Fi network automatically after being erased. If a Wi-Fi ProfileId is not provided and the mobile device is not tethered to a Mac to share the network connection, the end-user will be required to select a Wi-Fi network to complete the setup. If sent to any macOS computer or to mobile devices on iOS 16 or iPadOS 16 and below, the RTS keys will be ignored, and only the erase device command will be issued to the device.",
-    ///      "type": "object",
-    ///      "properties": {
-    ///        "Enabled": {
-    ///          "description": "(Required) If true, the device tries to re-enroll itself automatically after erasure. The user needs to deactivate all activation locks for this feature to work correctly.",
-    ///          "type": "boolean"
-    ///        },
-    ///        "ProfileId": {
-    ///          "description": "Profile ID value associated with a Wi-Fi profile payload. This is required when the device doesn't have ethernet access.",
-    ///          "type": "string"
-    ///        }
-    ///      }
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionEraseBody {
         ///If true, disable Proximity Setup on the next reboot and skip the pane in Setup Assistant. This value is available in iOS 11 and later. Prior to iOS 14, don't use this option with any other option. Default: false
         #[serde(
             rename = "DisallowProximitySetup",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub disallow_proximity_setup: ::std::option::Option<bool>,
         ///The six-character PIN for Find My. This value is available in macOS 10.8 and later. Note: This value will be ignored for iOS, iPadOS, and tvOS devices.
-        #[serde(
-            rename = "PIN",
-            default,
-            skip_serializing_if = "::std::option::Option::is_none"
-        )]
+        #[serde(rename = "PIN", skip_serializing_if = "::std::option::Option::is_none")]
         pub pin: ::std::option::Option<::std::string::String>,
         ///If true, preserve the data plan on an iPhone or iPad with eSIM functionality, if one exists. This value is available in iOS 11 and later. Default: true
         #[serde(
             rename = "PreserveDataPlan",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub preserve_data_plan: ::std::option::Option<bool>,
         #[serde(
             rename = "ReturnToService",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub return_to_service:
             ::std::option::Option<PostDevicesDeviceIdActionEraseBodyReturnToService>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionEraseBody {
-        fn default() -> Self {
-            Self {
-                disallow_proximity_setup: Default::default(),
-                pin: Default::default(),
-                preserve_data_plan: Default::default(),
-                return_to_service: Default::default(),
-            }
-        }
-    }
     ///(iOS 17 and later and iPadOS 17 and later and with Shared iPad) When sending the erase device command to mobile devices, use this key to enable Return to Service. Include an optional Wi-Fi payload ProfileId to allow the device to connect to a Wi-Fi network automatically after being erased. If a Wi-Fi ProfileId is not provided and the mobile device is not tethered to a Mac to share the network connection, the end-user will be required to select a Wi-Fi network to complete the setup. If sent to any macOS computer or to mobile devices on iOS 16 or iPadOS 16 and below, the RTS keys will be ignored, and only the erase device command will be issued to the device.
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "(iOS 17 and later and iPadOS 17 and later and with Shared iPad) When sending the erase device command to mobile devices, use this key to enable Return to Service. Include an optional Wi-Fi payload ProfileId to allow the device to connect to a Wi-Fi network automatically after being erased. If a Wi-Fi ProfileId is not provided and the mobile device is not tethered to a Mac to share the network connection, the end-user will be required to select a Wi-Fi network to complete the setup. If sent to any macOS computer or to mobile devices on iOS 16 or iPadOS 16 and below, the RTS keys will be ignored, and only the erase device command will be issued to the device.",
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "Enabled": {
-    ///      "description": "(Required) If true, the device tries to re-enroll itself automatically after erasure. The user needs to deactivate all activation locks for this feature to work correctly.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "ProfileId": {
-    ///      "description": "Profile ID value associated with a Wi-Fi profile payload. This is required when the device doesn't have ethernet access.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionEraseBodyReturnToService {
         ///(Required) If true, the device tries to re-enroll itself automatically after erasure. The user needs to deactivate all activation locks for this feature to work correctly.
         #[serde(
             rename = "Enabled",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub enabled: ::std::option::Option<bool>,
         ///Profile ID value associated with a Wi-Fi profile payload. This is required when the device doesn't have ethernet access.
         #[serde(
             rename = "ProfileId",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub profile_id: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionEraseBodyReturnToService {
-        fn default() -> Self {
-            Self {
-                enabled: Default::default(),
-                profile_id: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionEraseResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionEraseResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionEraseResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionLockBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "Message": {
-    ///      "description": "The lock message to display on the device.",
-    ///      "type": "string"
-    ///    },
-    ///    "PhoneNumber": {
-    ///      "description": "The phone number to display on the device.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionLockBody {
         ///The lock message to display on the device.
         #[serde(
             rename = "Message",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub message: ::std::option::Option<::std::string::String>,
         ///The phone number to display on the device.
         #[serde(
             rename = "PhoneNumber",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub phone_number: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionLockBody {
-        fn default() -> Self {
-            Self {
-                message: Default::default(),
-                phone_number: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionLockResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionLockResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionLockResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionPlaylostmodesoundResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionPlaylostmodesoundResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionPlaylostmodesoundResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionReinstallagentResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionReinstallagentResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionReinstallagentResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionRemotedesktopBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "EnableRemoteDesktop"
-    ///  ],
-    ///  "properties": {
-    ///    "EnableRemoteDesktop": {
-    ///      "description": "Enable or disable Remote Desktop on the device",
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostDevicesDeviceIdActionRemotedesktopBody {
         ///Enable or disable Remote Desktop on the device
@@ -5769,159 +1740,40 @@ pub mod types {
         pub enable_remote_desktop: bool,
     }
     ///`PostDevicesDeviceIdActionRemotedesktopResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionRemotedesktopResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionRemotedesktopResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionRenewmdmprofileResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionRenewmdmprofileResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionRenewmdmprofileResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionRestartBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "NotifyUser": {
-    ///      "description": "If `true`, notifies the user to restart the device at their convenience. Forced restart if the device is at `loginwindow` with no logged-in users. The user can dismiss the notification and ignore the request. No further notifications display unless you resend the command. This value is available in macOS 11.3 and later. Default: false",
-    ///      "type": "boolean"
-    ///    },
-    ///    "RebuildKernelCache": {
-    ///      "description": "If `true`, the system rebuilds the kernel cache during a device restart. If `BootstrapTokenAllowedForAuthentication` is `true` in `SecurityInfoResponse.SecurityInfo`, the device requests the bootstrap token from MDM before executing this command. This value is available in macOS 11 and later. Default: false",
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionRestartBody {
         ///If `true`, notifies the user to restart the device at their convenience. Forced restart if the device is at `loginwindow` with no logged-in users. The user can dismiss the notification and ignore the request. No further notifications display unless you resend the command. This value is available in macOS 11.3 and later. Default: false
         #[serde(
             rename = "NotifyUser",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub notify_user: ::std::option::Option<bool>,
         ///If `true`, the system rebuilds the kernel cache during a device restart. If `BootstrapTokenAllowedForAuthentication` is `true` in `SecurityInfoResponse.SecurityInfo`, the device requests the bootstrap token from MDM before executing this command. This value is available in macOS 11 and later. Default: false
         #[serde(
             rename = "RebuildKernelCache",
-            default,
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub rebuild_kernel_cache: ::std::option::Option<bool>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionRestartBody {
-        fn default() -> Self {
-            Self {
-                notify_user: Default::default(),
-                rebuild_kernel_cache: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionRestartResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionRestartResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionRestartResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdActionSetnameBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "DeviceName"
-    ///  ],
-    ///  "properties": {
-    ///    "DeviceName": {
-    ///      "description": "The new device name to set.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostDevicesDeviceIdActionSetnameBody {
         ///The new device name to set.
@@ -5929,334 +1781,67 @@ pub mod types {
         pub device_name: ::std::string::String,
     }
     ///`PostDevicesDeviceIdActionSetnameResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionSetnameResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionSetnameResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionShutdownResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionShutdownResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionShutdownResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionUnlockaccountResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionUnlockaccountResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionUnlockaccountResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionUpdateinventoryResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionUpdateinventoryResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdActionUpdateinventoryResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostDevicesDeviceIdActionUpdatelocationResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdActionUpdatelocationResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostDevicesDeviceIdActionUpdatelocationResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostDevicesDeviceIdNotesBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "content"
-    ///  ],
-    ///  "properties": {
-    ///    "content": {
-    ///      "description": "The content of the device note.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostDevicesDeviceIdNotesBody {
         ///The content of the device note.
         pub content: ::std::string::String,
     }
     ///`PostDevicesDeviceIdNotesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostDevicesDeviceIdNotesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostDevicesDeviceIdNotesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostIntegrationsAppleAdeAdeTokenIdRenewResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostIntegrationsAppleAdeAdeTokenIdRenewResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostIntegrationsAppleAdeAdeTokenIdRenewResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostIntegrationsAppleAdeResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostIntegrationsAppleAdeResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostIntegrationsAppleAdeResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostLibraryCustomAppsBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "file_key",
-    ///    "install_enforcement",
-    ///    "install_type",
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the custom app is active.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "audit_script": {
-    ///      "description": "Optional audit script for the custom app.",
-    ///      "type": "string"
-    ///    },
-    ///    "file_key": {
-    ///      "description": "The S3 key from the Upload Custom App endpoint used to upload the custom app file.",
-    ///      "type": "string"
-    ///    },
-    ///    "install_enforcement": {
-    ///      "description": "Options are install_once, continuously_enforce, no_enforcement",
-    ///      "type": "string"
-    ///    },
-    ///    "install_type": {
-    ///      "description": "Options are package, zip, image",
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "The name for this Custom App",
-    ///      "type": "string"
-    ///    },
-    ///    "postinstall_script": {
-    ///      "description": "Optional postinstall script.",
-    ///      "type": "string"
-    ///    },
-    ///    "preinstall_script": {
-    ///      "description": "Optional preinstall script.",
-    ///      "type": "string"
-    ///    },
-    ///    "restart": {
-    ///      "description": "Whether to restart after installation.",
-    ///      "type": "boolean"
-    ///    },
-    ///    "unzip_location": {
-    ///      "description": "Optional unzip location for the custom app.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostLibraryCustomAppsBody {
         ///Whether the custom app is active.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///Optional audit script for the custom app.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub audit_script: ::std::option::Option<::std::string::String>,
         ///The S3 key from the Upload Custom App endpoint used to upload the custom app file.
         pub file_key: ::std::string::String,
@@ -6267,268 +1852,71 @@ pub mod types {
         ///The name for this Custom App
         pub name: ::std::string::String,
         ///Optional postinstall script.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub postinstall_script: ::std::option::Option<::std::string::String>,
         ///Optional preinstall script.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub preinstall_script: ::std::option::Option<::std::string::String>,
         ///Whether to restart after installation.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub restart: ::std::option::Option<bool>,
         ///Optional unzip location for the custom app.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub unzip_location: ::std::option::Option<::std::string::String>,
     }
     ///`PostLibraryCustomAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryCustomAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostLibraryCustomAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostLibraryCustomAppsUploadBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "name": {
-    ///      "description": "Required - name of file being uploaded",
-    ///      "examples": [
-    ///        "example.pkg"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostLibraryCustomAppsUploadBody {
         ///Required - name of file being uploaded
         pub name: ::std::string::String,
     }
     ///`PostLibraryCustomAppsUploadResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryCustomAppsUploadResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
-    }
-    impl ::std::default::Default for PostLibraryCustomAppsUploadResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
     }
     ///`PostLibraryCustomProfilesResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryCustomProfilesResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostLibraryCustomProfilesResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostLibraryCustomScriptsBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "execution_frequency",
-    ///    "name",
-    ///    "script"
-    ///  ],
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the script is active",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "execution_frequency": {
-    ///      "description": "How often the script should be executed",
-    ///      "examples": [
-    ///        "once"
-    ///      ],
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "once",
-    ///        "every_15_min",
-    ///        "every_day",
-    ///        "no_enforcement"
-    ///      ]
-    ///    },
-    ///    "name": {
-    ///      "description": "The name of the custom script",
-    ///      "examples": [
-    ///        "new_custom_script"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "remediation_script": {
-    ///      "description": "Optional remediation script to run if the main script fails",
-    ///      "examples": [
-    ///        "echo \"goodbye\""
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "restart": {
-    ///      "description": "Whether to restart the device after script execution",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "script": {
-    ///      "description": "The script content to execute",
-    ///      "examples": [
-    ///        "/usr/bin/env zsh\necho \"hi, hello world!\""
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "self_service_category_id": {
-    ///      "description": "The ID of the self service category (from List Self Service Categories endpoint)",
-    ///      "examples": [
-    ///        "e6f6d5b4-0659-4b37-872c-5471115d453b"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "self_service_recommended": {
-    ///      "description": "Whether this script is recommended in self service",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "show_in_self_service": {
-    ///      "description": "Whether to show this script in self service",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostLibraryCustomScriptsBody {
         ///Whether the script is active
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///How often the script should be executed
         pub execution_frequency: PostLibraryCustomScriptsBodyExecutionFrequency,
         ///The name of the custom script
         pub name: ::std::string::String,
         ///Optional remediation script to run if the main script fails
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub remediation_script: ::std::option::Option<::std::string::String>,
         ///Whether to restart the device after script execution
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub restart: ::std::option::Option<bool>,
         ///The script content to execute
         pub script: ::std::string::String,
         ///The ID of the self service category (from List Self Service Categories endpoint)
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub self_service_category_id: ::std::option::Option<::std::string::String>,
         ///Whether this script is recommended in self service
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub self_service_recommended: ::std::option::Option<bool>,
         ///Whether to show this script in self service
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub show_in_self_service: ::std::option::Option<bool>,
     }
     ///How often the script should be executed
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "How often the script should be executed",
-    ///  "examples": [
-    ///    "once"
-    ///  ],
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "once",
-    ///    "every_15_min",
-    ///    "every_day",
-    ///    "no_enforcement"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -6579,16 +1967,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String>
-        for PostLibraryCustomScriptsBodyExecutionFrequency
-    {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String>
         for PostLibraryCustomScriptsBodyExecutionFrequency
     {
@@ -6600,294 +1978,50 @@ pub mod types {
         }
     }
     ///`PostLibraryCustomScriptsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryCustomScriptsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostLibraryCustomScriptsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostLibraryIpaAppsBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "file_key",
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "active": {
-    ///      "description": "Whether the app is active",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "file_key": {
-    ///      "description": "The file key generated from the Upload In-House App to S3 endpoint",
-    ///      "examples": [
-    ///        "companies/companies/d934a231-e183-4951-b0a0-763e20572c1d/library/ipa_apps/test_app_18cf0dfc.ipa"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "name": {
-    ///      "description": "Arbitrary value used for setting the name of the Library Item as it appears in Iru Endpoint Management",
-    ///      "examples": [
-    ///        "My In-House App"
-    ///      ],
-    ///      "type": "string"
-    ///    },
-    ///    "runs_on_ipad": {
-    ///      "description": "Whether the app runs on iPad",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "runs_on_iphone": {
-    ///      "description": "Whether the app runs on iPhone",
-    ///      "examples": [
-    ///        true
-    ///      ],
-    ///      "type": "boolean"
-    ///    },
-    ///    "runs_on_tv": {
-    ///      "description": "Whether the app runs on Apple TV",
-    ///      "examples": [
-    ///        false
-    ///      ],
-    ///      "type": "boolean"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostLibraryIpaAppsBody {
         ///Whether the app is active
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub active: ::std::option::Option<bool>,
         ///The file key generated from the Upload In-House App to S3 endpoint
         pub file_key: ::std::string::String,
         ///Arbitrary value used for setting the name of the Library Item as it appears in Iru Endpoint Management
         pub name: ::std::string::String,
         ///Whether the app runs on iPad
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_ipad: ::std::option::Option<bool>,
         ///Whether the app runs on iPhone
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_iphone: ::std::option::Option<bool>,
         ///Whether the app runs on Apple TV
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub runs_on_tv: ::std::option::Option<bool>,
     }
     ///`PostLibraryIpaAppsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryIpaAppsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostLibraryIpaAppsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostLibraryIpaAppsUploadBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "filename"
-    ///  ],
-    ///  "properties": {
-    ///    "filename": {
-    ///      "description": "The filename of the in-house app to upload",
-    ///      "examples": [
-    ///        "example.ipa"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostLibraryIpaAppsUploadBody {
         ///The filename of the in-house app to upload
         pub filename: ::std::string::String,
     }
     ///`PostLibraryIpaAppsUploadResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostLibraryIpaAppsUploadResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostLibraryIpaAppsUploadResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostPrismExportBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "category"
-    ///  ],
-    ///  "properties": {
-    ///    "blueprint_ids": {
-    ///      "description": "List of one or more comma separate blueprint IDs.",
-    ///      "examples": [
-    ///        [
-    ///          "string",
-    ///          "string",
-    ///          "string"
-    ///        ]
-    ///      ],
-    ///      "type": "array",
-    ///      "items": {
-    ///        "type": "string"
-    ///      }
-    ///    },
-    ///    "category": {
-    ///      "description": "Only one category per export request.",
-    ///      "examples": [
-    ///        "device_information"
-    ///      ],
-    ///      "type": "string",
-    ///      "enum": [
-    ///        "apps",
-    ///        "activation_lock",
-    ///        "desktop_and_screensaver",
-    ///        "device_information",
-    ///        "gatekeeper_and_xprotect",
-    ///        "installed_profiles",
-    ///        "kernel_extensions",
-    ///        "local_users",
-    ///        "launch_agents_and_daemons",
-    ///        "system_extensions",
-    ///        "startup_settings",
-    ///        "transparency_database"
-    ///      ]
-    ///    },
-    ///    "device_families": {
-    ///      "description": "List of one or more comma separated string values for device families.",
-    ///      "examples": [
-    ///        [
-    ///          "Mac",
-    ///          "iPhone",
-    ///          "iPad",
-    ///          "tvOS"
-    ///        ]
-    ///      ],
-    ///      "type": "array",
-    ///      "items": {
-    ///        "type": "string",
-    ///        "enum": [
-    ///          "Mac",
-    ///          "iPhone",
-    ///          "iPad",
-    ///          "tvOS"
-    ///        ]
-    ///      }
-    ///    },
-    ///    "filter": {
-    ///      "description": "JSON schema object containing one or more key value pairs. For detailed information on filters, see the Filters section at the beginning of the Visibility API endpoints in this doc.",
-    ///      "examples": [
-    ///        {
-    ///          "apple_silicon": {
-    ///            "eq": true
-    ///          },
-    ///          "device__name": {
-    ///            "like": [
-    ///              "this",
-    ///              "or_this"
-    ///            ]
-    ///          }
-    ///        }
-    ///      ],
-    ///      "type": "object"
-    ///    },
-    ///    "sort_by": {
-    ///      "description": "Sort results by the name of a given response body key in either ascending (default behavior) or descending(`-`) order.",
-    ///      "examples": [
-    ///        "device__name"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostPrismExportBody {
         ///List of one or more comma separate blueprint IDs.
@@ -6902,37 +2036,10 @@ pub mod types {
         #[serde(default, skip_serializing_if = "::serde_json::Map::is_empty")]
         pub filter: ::serde_json::Map<::std::string::String, ::serde_json::Value>,
         ///Sort results by the name of a given response body key in either ascending (default behavior) or descending(`-`) order.
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub sort_by: ::std::option::Option<::std::string::String>,
     }
     ///Only one category per export request.
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "description": "Only one category per export request.",
-    ///  "examples": [
-    ///    "device_information"
-    ///  ],
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "apps",
-    ///    "activation_lock",
-    ///    "desktop_and_screensaver",
-    ///    "device_information",
-    ///    "gatekeeper_and_xprotect",
-    ///    "installed_profiles",
-    ///    "kernel_extensions",
-    ///    "local_users",
-    ///    "launch_agents_and_daemons",
-    ///    "system_extensions",
-    ///    "startup_settings",
-    ///    "transparency_database"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -7015,14 +2122,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for PostPrismExportBodyCategory {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for PostPrismExportBodyCategory {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -7032,21 +2131,6 @@ pub mod types {
         }
     }
     ///`PostPrismExportBodyDeviceFamiliesItem`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "string",
-    ///  "enum": [
-    ///    "Mac",
-    ///    "iPhone",
-    ///    "iPad",
-    ///    "tvOS"
-    ///  ]
-    ///}
-    /// ```
-    /// </details>
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -7096,14 +2180,6 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<&::std::string::String> for PostPrismExportBodyDeviceFamiliesItem {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     impl ::std::convert::TryFrom<::std::string::String> for PostPrismExportBodyDeviceFamiliesItem {
         type Error = self::error::ConversionError;
         fn try_from(
@@ -7113,86 +2189,46 @@ pub mod types {
         }
     }
     ///`PostPrismExportResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostPrismExportResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostPrismExportResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
-            }
-        }
-    }
     ///`PostTagsBody`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "required": [
-    ///    "name"
-    ///  ],
-    ///  "properties": {
-    ///    "name": {
-    ///      "description": "The name of the tag to create.",
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PostTagsBody {
         ///The name of the tag to create.
         pub name: ::std::string::String,
     }
     ///`PostTagsResponse`
-    ///
-    /// <details><summary>JSON schema</summary>
-    ///
-    /// ```json
-    ///{
-    ///  "type": "object",
-    ///  "properties": {
-    ///    "error": {
-    ///      "examples": [
-    ///        "Bad Request"
-    ///      ],
-    ///      "type": "string"
-    ///    }
-    ///  }
-    ///}
-    /// ```
-    /// </details>
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
     pub struct PostTagsResponse {
-        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub error: ::std::option::Option<::std::string::String>,
     }
-    impl ::std::default::Default for PostTagsResponse {
-        fn default() -> Self {
-            Self {
-                error: Default::default(),
+    /// Error types.
+    pub mod error {
+        /// Error from a `TryFrom` or `FromStr` implementation.
+        pub struct ConversionError(::std::borrow::Cow<'static, str>);
+        impl ::std::error::Error for ConversionError {}
+        impl ::std::fmt::Display for ConversionError {
+            fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> Result<(), ::std::fmt::Error> {
+                ::std::fmt::Display::fmt(&self.0, f)
+            }
+        }
+        impl ::std::fmt::Debug for ConversionError {
+            fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> Result<(), ::std::fmt::Error> {
+                ::std::fmt::Debug::fmt(&self.0, f)
+            }
+        }
+        impl From<&'static str> for ConversionError {
+            fn from(value: &'static str) -> Self {
+                Self(value.into())
+            }
+        }
+        impl From<String> for ConversionError {
+            fn from(value: String) -> Self {
+                Self(value.into())
             }
         }
     }
@@ -7275,7 +2311,10 @@ impl Client {
     /// `baseurl` is the base URL provided to the internal
     /// `reqwest::Client`, and should include a scheme and hostname,
     /// as well as port and a path stem if applicable.
-    pub fn new(baseurl: &str) -> Self {
+    ///
+    /// Returns an error if the `reqwest::Client` cannot be built,
+    /// for example when the TLS backend fails to initialize.
+    pub fn new(baseurl: &str) -> Result<Self, reqwest::Error> {
         #[cfg(not(target_arch = "wasm32"))]
         let client = {
             let dur = ::std::time::Duration::from_secs(15u64);
@@ -7285,7 +2324,7 @@ impl Client {
         };
         #[cfg(target_arch = "wasm32")]
         let client = reqwest::ClientBuilder::new();
-        Self::new_with_client(baseurl, client.build().unwrap())
+        Ok(Self::new_with_client(baseurl, client.build()?))
     }
     /// Construct a new client with an existing `reqwest::Client`,
     /// allowing more control over its configuration.
@@ -7355,14 +2394,11 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("cursor", &cursor))
-            .query(&progenitor_client::QueryParam::new("end_date", &end_date))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
-            .query(&progenitor_client::QueryParam::new(
-                "start_date",
-                &start_date,
-            ))
+            .query(&QueryParam::new("cursor", &cursor))
+            .query(&QueryParam::new("end_date", &end_date))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("start_date", &start_date))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -7781,30 +2817,15 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_id",
-                &blueprint_id,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "dep_account",
-                &dep_account,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_family",
-                &device_family,
-            ))
-            .query(&progenitor_client::QueryParam::new("model", &model))
-            .query(&progenitor_client::QueryParam::new("os", &os))
-            .query(&progenitor_client::QueryParam::new("page", &page))
-            .query(&progenitor_client::QueryParam::new(
-                "profile_status",
-                &profile_status,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "serial_number",
-                &serial_number,
-            ))
-            .query(&progenitor_client::QueryParam::new("user_id", &user_id))
+            .query(&QueryParam::new("blueprint_id", &blueprint_id))
+            .query(&QueryParam::new("dep_account", &dep_account))
+            .query(&QueryParam::new("device_family", &device_family))
+            .query(&QueryParam::new("model", &model))
+            .query(&QueryParam::new("os", &os))
+            .query(&QueryParam::new("page", &page))
+            .query(&QueryParam::new("profile_status", &profile_status))
+            .query(&QueryParam::new("serial_number", &serial_number))
+            .query(&QueryParam::new("user_id", &user_id))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -7960,11 +2981,11 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("id", &id))
-            .query(&progenitor_client::QueryParam::new("id__in", &id_in))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("name", &name))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("id", &id))
+            .query(&QueryParam::new("id__in", &id_in))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("name", &name))
+            .query(&QueryParam::new("offset", &offset))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -8064,7 +3085,7 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("sso", &sso))
+            .query(&QueryParam::new("sso", &sso))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -8574,8 +3595,8 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -9357,55 +4378,28 @@ impl Client {
         let mut request = self
             .client
             .get(url)
-            .query(&progenitor_client::QueryParam::new("asset_tag", &asset_tag))
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_id",
-                &blueprint_id,
-            ))
-            .query(&progenitor_client::QueryParam::new("device_id", &device_id))
-            .query(&progenitor_client::QueryParam::new(
-                "device_name",
-                &device_name,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "filevault_enabled",
-                &filevault_enabled,
-            ))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new(
-                "mac_address",
-                &mac_address,
-            ))
-            .query(&progenitor_client::QueryParam::new("model", &model))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("ordering", &ordering))
-            .query(&progenitor_client::QueryParam::new(
-                "os_version",
-                &os_version,
-            ))
-            .query(&progenitor_client::QueryParam::new("platform", &platform))
-            .query(&progenitor_client::QueryParam::new(
-                "serial_number",
-                &serial_number,
-            ))
-            .query(&progenitor_client::QueryParam::new("tag_id", &tag_id))
-            .query(&progenitor_client::QueryParam::new("tag_id_in", &tag_id_in))
-            .query(&progenitor_client::QueryParam::new("tag_name", &tag_name))
-            .query(&progenitor_client::QueryParam::new(
-                "tag_name_in",
-                &tag_name_in,
-            ))
-            .query(&progenitor_client::QueryParam::new("user", &user))
-            .query(&progenitor_client::QueryParam::new(
-                "user_email",
-                &user_email,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "user_email_exact",
-                &user_email_exact,
-            ))
-            .query(&progenitor_client::QueryParam::new("user_id", &user_id))
-            .query(&progenitor_client::QueryParam::new("user_name", &user_name))
+            .query(&QueryParam::new("asset_tag", &asset_tag))
+            .query(&QueryParam::new("blueprint_id", &blueprint_id))
+            .query(&QueryParam::new("device_id", &device_id))
+            .query(&QueryParam::new("device_name", &device_name))
+            .query(&QueryParam::new("filevault_enabled", &filevault_enabled))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("mac_address", &mac_address))
+            .query(&QueryParam::new("model", &model))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("ordering", &ordering))
+            .query(&QueryParam::new("os_version", &os_version))
+            .query(&QueryParam::new("platform", &platform))
+            .query(&QueryParam::new("serial_number", &serial_number))
+            .query(&QueryParam::new("tag_id", &tag_id))
+            .query(&QueryParam::new("tag_id_in", &tag_id_in))
+            .query(&QueryParam::new("tag_name", &tag_name))
+            .query(&QueryParam::new("tag_name_in", &tag_name_in))
+            .query(&QueryParam::new("user", &user))
+            .query(&QueryParam::new("user_email", &user_email))
+            .query(&QueryParam::new("user_email_exact", &user_email_exact))
+            .query(&QueryParam::new("user_id", &user_id))
+            .query(&QueryParam::new("user_name", &user_name))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -9578,8 +4572,8 @@ impl Client {
         let mut request = self
             .client
             .get(url)
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -10013,9 +5007,9 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("page", &page))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("page", &page))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -10300,9 +5294,9 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("page", &page))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("page", &page))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -10628,7 +5622,7 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("page", &page))
+            .query(&QueryParam::new("page", &page))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -10865,7 +5859,7 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("page", &page))
+            .query(&QueryParam::new("page", &page))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11212,12 +6206,9 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "computer_id",
-                &computer_id,
-            ))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("computer_id", &computer_id))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11275,18 +6266,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11344,18 +6329,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11413,18 +6392,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11482,18 +6455,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11551,18 +6518,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11620,18 +6581,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11689,18 +6644,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11758,18 +6707,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11827,18 +6770,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11896,18 +6833,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -11965,18 +6896,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12034,18 +6959,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12103,18 +7022,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12172,18 +7085,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12241,18 +7148,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12310,18 +7211,12 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "blueprint_ids",
-                &blueprint_ids,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "device_families",
-                &device_families,
-            ))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("blueprint_ids", &blueprint_ids))
+            .query(&QueryParam::new("device_families", &device_families))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12466,7 +7361,7 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("category", &category))
+            .query(&QueryParam::new("category", &category))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12558,7 +7453,7 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("search", &search))
+            .query(&QueryParam::new("search", &search))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12758,20 +7653,14 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "classification",
-                &classification,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "date_range",
-                &date_range,
-            ))
-            .query(&progenitor_client::QueryParam::new("device_id", &device_id))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
-            .query(&progenitor_client::QueryParam::new("status", &status))
-            .query(&progenitor_client::QueryParam::new("term", &term))
+            .query(&QueryParam::new("classification", &classification))
+            .query(&QueryParam::new("date_range", &date_range))
+            .query(&QueryParam::new("device_id", &device_id))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("status", &status))
+            .query(&QueryParam::new("term", &term))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12847,45 +7736,30 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new(
-                "classification",
-                &classification,
-            ))
-            .query(&progenitor_client::QueryParam::new(
-                "date_range",
-                &date_range,
-            ))
-            .query(&progenitor_client::QueryParam::new(
+            .query(&QueryParam::new("classification", &classification))
+            .query(&QueryParam::new("date_range", &date_range))
+            .query(&QueryParam::new(
                 "detection_date_from",
                 &detection_date_from,
             ))
-            .query(&progenitor_client::QueryParam::new(
-                "detection_date_to",
-                &detection_date_to,
-            ))
-            .query(&progenitor_client::QueryParam::new("device_id", &device_id))
-            .query(&progenitor_client::QueryParam::new(
-                "informational_tags",
-                &informational_tags,
-            ))
-            .query(&progenitor_client::QueryParam::new("limit", &limit))
-            .query(&progenitor_client::QueryParam::new(
-                "malware_family",
-                &malware_family,
-            ))
-            .query(&progenitor_client::QueryParam::new("offset", &offset))
-            .query(&progenitor_client::QueryParam::new(
+            .query(&QueryParam::new("detection_date_to", &detection_date_to))
+            .query(&QueryParam::new("device_id", &device_id))
+            .query(&QueryParam::new("informational_tags", &informational_tags))
+            .query(&QueryParam::new("limit", &limit))
+            .query(&QueryParam::new("malware_family", &malware_family))
+            .query(&QueryParam::new("offset", &offset))
+            .query(&QueryParam::new(
                 "parent_process_name",
                 &parent_process_name,
             ))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
-            .query(&progenitor_client::QueryParam::new("status", &status))
-            .query(&progenitor_client::QueryParam::new(
+            .query(&QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("status", &status))
+            .query(&QueryParam::new(
                 "target_process_name",
                 &target_process_name,
             ))
-            .query(&progenitor_client::QueryParam::new("term", &term))
-            .query(&progenitor_client::QueryParam::new("threat_id", &threat_id))
+            .query(&QueryParam::new("term", &term))
+            .query(&QueryParam::new("threat_id", &threat_id))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -12944,9 +7818,9 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("after", &after))
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("size", &size))
+            .query(&QueryParam::new("after", &after))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("size", &size))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -13007,10 +7881,10 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("page", &page))
-            .query(&progenitor_client::QueryParam::new("size", &size))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("page", &page))
+            .query(&QueryParam::new("size", &size))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -13267,14 +8141,11 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("archived", &archived))
-            .query(&progenitor_client::QueryParam::new("cursor", &cursor))
-            .query(&progenitor_client::QueryParam::new("email", &email))
-            .query(&progenitor_client::QueryParam::new("id", &id))
-            .query(&progenitor_client::QueryParam::new(
-                "integration_id",
-                &integration_id,
-            ))
+            .query(&QueryParam::new("archived", &archived))
+            .query(&QueryParam::new("cursor", &cursor))
+            .query(&QueryParam::new("email", &email))
+            .query(&QueryParam::new("id", &id))
+            .query(&QueryParam::new("integration_id", &integration_id))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -13590,10 +8461,10 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("page", &page))
-            .query(&progenitor_client::QueryParam::new("size", &size))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("page", &page))
+            .query(&QueryParam::new("size", &size))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -13657,10 +8528,10 @@ impl Client {
                 ::reqwest::header::ACCEPT,
                 ::reqwest::header::HeaderValue::from_static("application/json"),
             )
-            .query(&progenitor_client::QueryParam::new("filter", &filter))
-            .query(&progenitor_client::QueryParam::new("page", &page))
-            .query(&progenitor_client::QueryParam::new("size", &size))
-            .query(&progenitor_client::QueryParam::new("sort_by", &sort_by))
+            .query(&QueryParam::new("filter", &filter))
+            .query(&QueryParam::new("page", &page))
+            .query(&QueryParam::new("size", &size))
+            .query(&QueryParam::new("sort_by", &sort_by))
             .headers(header_map)
             .build()?;
         let info = OperationInfo {
@@ -13722,9 +8593,4 @@ impl Client {
             _ => Err(Error::UnexpectedResponse(response)),
         }
     }
-}
-/// Items consumers will typically use such as the Client.
-pub mod prelude {
-    #[allow(unused_imports)]
-    pub use super::Client;
 }
