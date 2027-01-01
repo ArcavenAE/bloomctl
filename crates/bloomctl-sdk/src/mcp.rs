@@ -54,10 +54,10 @@ pub struct McpCredentials {
 pub fn resolve_credentials() -> Result<McpCredentials> {
     let key = auth::resolve_mcp_api_key()?.ok_or_else(|| {
         BloomctlError::Auth(format!(
-            "no MCP API key found. Set {env}=<sk_live:...>, run \
-             `bloomctl mcp login --stdin` to store one in the platform \
-             keyring, or write `[mcp] api_key = \"<value>\"` to the config \
-             file. The key comes from the one-time MCP configuration shown \
+            "no MCP API key found. If you signed in before, sign in again \
+             with `bloomctl mcp login --stdin`, which stores it in the platform \
+             keyring. Or set {env}=<sk_live:...>, or write \
+             `[mcp] api_key = \"<value>\"` to the config file. The key comes from the one-time MCP configuration shown \
              when an MCP-enabled API token is created in iru Access.",
             env = auth::MCP_API_KEY_ENV
         ))

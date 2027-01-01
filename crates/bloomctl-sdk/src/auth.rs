@@ -121,10 +121,10 @@ fn resolve_with(
         });
     }
     Err(BloomctlError::Auth(format!(
-        "no token found. Set {TOKEN_ENV}=<api-token>, run \
-         `bloomctl auth login --token <api-token>` to store one in \
-         the platform keyring, or write `[auth] token = \"<value>\"` \
-         to {}.",
+        "no token found. If you signed in before, sign in again with \
+         `bloomctl auth login --token <api-token>`, which stores it in \
+         the platform keyring. Or set {TOKEN_ENV}=<api-token>, or write \
+         `[auth] token = \"<value>\"` to {}.",
         config_path()
             .map(|p| p.display().to_string())
             .unwrap_or_else(|| "~/.config/bloomctl/config.toml".into())
