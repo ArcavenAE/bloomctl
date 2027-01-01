@@ -91,7 +91,16 @@ pub struct ResolvedParam {
 /// A malformed config file IS fatal: silent failure here would mask a
 /// real auth misconfiguration.
 pub fn resolve() -> Result<ResolvedToken> {
-    if let Ok(t) = std::env::var(TOKEN_ENV)
+    resolve_with(std::env::var(TOKEN_ENV).ok(), read_config_token)
+}
+
+/// `resolve` with its two outside inputs passed in, so a test reads neither
+/// the caller's environment nor their config file.
+fn resolve_with(
+    env_token: Option<String>,
+    config_token: impl FnOnce() -> Result<Option<String>>,
+) -> Result<ResolvedToken> {
+    if let Some(t) = env_token
         && !t.is_empty()
     {
         return Ok(ResolvedToken {
@@ -105,7 +114,7 @@ pub fn resolve() -> Result<ResolvedToken> {
             source: TokenSource::Keyring,
         });
     }
-    if let Some(t) = read_config_token()? {
+    if let Some(t) = config_token()? {
         return Ok(ResolvedToken {
             token: t,
             source: TokenSource::Config,
@@ -468,6 +477,38 @@ pub fn write_config(mutate: impl FnOnce(&mut Config)) -> Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // One test, because the default store is shared by the whole process. The
+    // store is a stand-in in memory: no real keyring is opened.
+    #[test]
+    fn the_stored_login_reads_and_a_missing_or_locked_one_says_sign_in_again() {
+        keyring_core::set_default_store(keyring_core::mock::Store::new().expect("stand-in"));
+        let resolve = || resolve_with(None, || Ok(None));
+
+        // Service and accounts are what earlier releases wrote.
+        let item = keyring_core::Entry::new("bloomctl", "default").expect("item");
+        item.set_password("made-up-token").expect("write");
+        let found = resolve().expect("found");
+        assert_eq!(found.source, TokenSource::Keyring);
+        assert_eq!(found.token, "made-up-token");
+        keyring_core::Entry::new("bloomctl", "mcp-api-key")
+            .expect("item")
+            .set_password("made-up-key")
+            .expect("write");
+        assert_eq!(read_mcp_keyring().as_deref(), Some("made-up-key"));
+
+        let locked = item
+            .as_any()
+            .downcast_ref::<keyring_core::mock::Cred>()
+            .expect("stand-in item");
+        locked.set_error(keyring_core::Error::NoStorageAccess("locked".into()));
+        let message = resolve().expect_err("locked").to_string();
+        assert!(message.contains("sign in again"), "locked: {message}");
+
+        item.delete_credential().expect("delete");
+        let message = resolve().expect_err("missing").to_string();
+        assert!(message.contains("sign in again"), "missing: {message}");
+    }
 
     #[test]
     fn token_source_as_str_is_stable() {
