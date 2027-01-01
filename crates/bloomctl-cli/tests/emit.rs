@@ -4,9 +4,7 @@
 //! v0.1 stream contract round-trips cleanly through `--format jsonl` and
 //! that `--format md` yields a markdown table with the expected columns.
 
-use std::process::Command;
-
-use assert_cmd::cargo::CommandCargoExt;
+mod common;
 
 const DEVICE_LINE: &str = r#"{"_kind":"device","_source":{"operation_id":"get_devices","response_index":0,"fetched_at":"2026-07-15T10:00:00Z"},"device_id":"dev_001","device_name":"kestrel","platform":"Mac","last_check_in":"2026-07-15T09:12:00Z"}"#;
 
@@ -15,7 +13,7 @@ const VULN_LINE: &str = r#"{"_kind":"vulnerability","_source":{"operation_id":"g
 #[test]
 fn emit_jsonl_passes_records_through() {
     let input = format!("{DEVICE_LINE}\n{VULN_LINE}\n");
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["emit", "--format", "jsonl"]);
     cmd.stdin(std::process::Stdio::piped());
     cmd.stdout(std::process::Stdio::piped());
@@ -44,7 +42,7 @@ fn emit_jsonl_passes_records_through() {
 #[test]
 fn emit_md_renders_a_markdown_table() {
     let input = format!("{DEVICE_LINE}\n{VULN_LINE}\n");
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["emit", "--format", "md"]);
     cmd.stdin(std::process::Stdio::piped());
     cmd.stdout(std::process::Stdio::piped());
@@ -81,7 +79,7 @@ fn emit_md_renders_a_markdown_table() {
 
 #[test]
 fn emit_passes_through_empty_input() {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["emit", "--format", "jsonl"]);
     cmd.stdin(std::process::Stdio::piped());
     cmd.stdout(std::process::Stdio::piped());
@@ -94,7 +92,7 @@ fn emit_passes_through_empty_input() {
 
 #[test]
 fn list_rejects_unknown_kind() {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["list", "definitelyNotAKind"]);
     let out = cmd.output().expect("output");
     assert!(!out.status.success());

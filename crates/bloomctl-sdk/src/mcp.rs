@@ -54,12 +54,13 @@ pub struct McpCredentials {
 pub fn resolve_credentials() -> Result<McpCredentials> {
     let key = auth::resolve_mcp_api_key()?.ok_or_else(|| {
         BloomctlError::Auth(format!(
-            "no MCP API key found. Set {env}=<sk_live:...>, run \
-             `bloomctl mcp login --stdin` to store one in the platform \
-             keyring, or write `[mcp] api_key = \"<value>\"` to the config \
-             file. The key comes from the one-time MCP configuration shown \
-             when an MCP-enabled API token is created in iru Access.",
-            env = auth::MCP_API_KEY_ENV
+            "no MCP API key found. If you signed in before, sign in again \
+             with `bloomctl mcp login --stdin`, which stores it in the platform \
+             keyring. Or set {env}=<sk_live:...>, or write \
+             `[mcp] api_key = \"<value>\"` to the config file. The key comes from the one-time MCP configuration shown \
+             when an MCP-enabled API token is created in iru Access.{off}",
+            env = auth::MCP_API_KEY_ENV,
+            off = auth::keyring_off_note()
         ))
     })?;
     let profile = auth::resolve_mcp_profile()?.ok_or_else(|| {
@@ -243,10 +244,10 @@ fn parse_rpc_body(body: &str) -> Result<Value> {
             if data.is_empty() {
                 continue;
             }
-            if let Ok(v) = serde_json::from_str::<Value>(data) {
-                if v.get("jsonrpc").is_some() {
-                    return Ok(v);
-                }
+            if let Ok(v) = serde_json::from_str::<Value>(data)
+                && v.get("jsonrpc").is_some()
+            {
+                return Ok(v);
             }
         }
     }

@@ -16,11 +16,12 @@
 //! on `MockServer::drop` — failure to match raises a panic with the
 //! actual requests received.
 
+mod common;
+
 use std::path::PathBuf;
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use assert_cmd::cargo::CommandCargoExt;
 use serde_json::{Value, json};
 use wiremock::matchers::{header, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -73,7 +74,7 @@ fn api_audit_lines(audit_dir: &PathBuf) -> Vec<Value> {
 }
 
 fn cmd() -> Command {
-    let mut c = Command::cargo_bin("bloomctl").expect("bloomctl binary built");
+    let mut c = common::bloomctl_std();
     // Hermetic: no ambient subdomain/region/config/write opt-ins.
     c.env_remove("BLOOMCTL_SUBDOMAIN")
         .env_remove("BLOOMCTL_REGION")

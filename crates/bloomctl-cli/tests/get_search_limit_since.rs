@@ -4,12 +4,10 @@
 //! These tests exercise validation and error paths that don't require
 //! network; wire-level coverage lives in `wiremock_endpoint.rs`.
 
-use std::process::Command;
-
-use assert_cmd::cargo::CommandCargoExt;
+mod common;
 
 fn run(args: &[&str]) -> std::process::Output {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(args);
     // Block the resolvers from finding real credentials/config.
     cmd.env_remove("BLOOMCTL_API_TOKEN");
@@ -86,7 +84,7 @@ fn api_mutating_op_refused_without_allow_write() {
     // so provide a fake token + base URL override; the guard must
     // reject before any network I/O (port 1 would refuse anyway, and
     // the message must be the guard's, not a network error).
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["api", "delete_devices_device_id", "--param", "device_id=x"]);
     cmd.env("BLOOMCTL_API_TOKEN", "fake-tok");
     cmd.env("BLOOMCTL_BASE_URL", "http://127.0.0.1:1");
@@ -109,7 +107,7 @@ fn api_mutating_op_refused_without_allow_write() {
 fn mcp_call_non_read_tool_refused_without_allow_write() {
     // The MCP write-guard uses the read-shaped-name heuristic and
     // fires before credential resolution, so no MCP setup is needed.
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args([
         "mcp",
         "call",

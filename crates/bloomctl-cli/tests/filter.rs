@@ -1,9 +1,9 @@
 //! End-to-end tests for `bloomctl filter`.
 
-use std::io::Write;
-use std::process::{Command, Stdio};
+mod common;
 
-use assert_cmd::cargo::CommandCargoExt;
+use std::io::Write;
+use std::process::Stdio;
 
 fn fixture(name: &str) -> String {
     let path = format!("../../examples/fixtures/{name}.jsonl");
@@ -22,7 +22,7 @@ fn run_filter_at(now: &str, input: &str, args: &[&str]) -> std::process::Output 
 }
 
 fn run_filter_inner(input: &str, args: &[&str], now: Option<&str>) -> std::process::Output {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     if let Some(n) = now {
         cmd.env("BLOOMCTL_NOW", n);
     }
@@ -111,7 +111,7 @@ fn has_macro_works_via_record_view() {
 
 #[test]
 fn explain_prints_predicate_and_schema_without_consuming_stdin() {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["filter", "--where", r#"severity == "high""#, "--explain"]);
     cmd.stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -188,7 +188,7 @@ fn last_check_in_promotes_for_comparison_with_now() {
 #[test]
 fn filter_then_emit_md_pipeline() {
     // Compose `filter` and `emit` in one process tree.
-    let mut filter = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut filter = common::bloomctl_std();
     filter.args([
         "filter",
         "--where",
@@ -206,7 +206,7 @@ fn filter_then_emit_md_pipeline() {
     let filter_out = filter_child.wait_with_output().expect("wait filter");
     assert!(filter_out.status.success());
 
-    let mut emit = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut emit = common::bloomctl_std();
     emit.args(["emit", "--format", "md"]);
     emit.stdin(Stdio::piped()).stdout(Stdio::piped());
     let mut emit_child = emit.spawn().expect("spawn emit");

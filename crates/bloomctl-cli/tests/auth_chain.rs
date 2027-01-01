@@ -3,11 +3,11 @@
 //! subdomain chain-naming error. Uses a per-test tempdir +
 //! `BLOOMCTL_CONFIG` so the user's real config is never touched.
 
+mod common;
+
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
-
-use assert_cmd::cargo::CommandCargoExt;
 
 static TEMPDIR_COUNTER: AtomicU64 = AtomicU64::new(0);
 
@@ -25,7 +25,7 @@ fn tempdir() -> PathBuf {
 }
 
 fn cmd() -> Command {
-    let mut c = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut c = common::bloomctl_std();
     // Neutralize ambient credentials/config so tests are hermetic.
     c.env_remove("BLOOMCTL_API_TOKEN")
         .env_remove("BLOOMCTL_SUBDOMAIN")

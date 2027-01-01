@@ -4,10 +4,10 @@
 //! device-platform) against the iru fixtures so the cross-kind-join
 //! semantic is enforced via the Rust binary.
 
-use std::io::Write;
-use std::process::{Command, Stdio};
+mod common;
 
-use assert_cmd::cargo::CommandCargoExt;
+use std::io::Write;
+use std::process::Stdio;
 
 fn fixture(name: &str) -> String {
     let path = format!("../../examples/fixtures/{name}.jsonl");
@@ -19,7 +19,7 @@ fn fixture_path(name: &str) -> String {
 }
 
 fn run_enrich(input: &str, args: &[&str]) -> std::process::Output {
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl binary");
+    let mut cmd = common::bloomctl_std();
     cmd.arg("enrich").args(args);
     cmd.env_remove("BLOOMCTL_API_TOKEN");
     cmd.env("BLOOMCTL_AUDIT", "off");
@@ -229,7 +229,7 @@ fn enrich_then_filter_then_emit_pipeline() {
     // devices, then keep only devices in the Mac Fleet blueprint.
     // Validates that enriched fields are visible to the filter
     // primitive.
-    let mut enrich = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut enrich = common::bloomctl_std();
     enrich.args([
         "enrich",
         "--with",
@@ -254,7 +254,7 @@ fn enrich_then_filter_then_emit_pipeline() {
         String::from_utf8_lossy(&enrich_out.stderr)
     );
 
-    let mut filter = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut filter = common::bloomctl_std();
     filter.args([
         "filter",
         "--where",
