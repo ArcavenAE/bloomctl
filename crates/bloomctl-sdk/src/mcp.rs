@@ -58,8 +58,9 @@ pub fn resolve_credentials() -> Result<McpCredentials> {
              with `bloomctl mcp login --stdin`, which stores it in the platform \
              keyring. Or set {env}=<sk_live:...>, or write \
              `[mcp] api_key = \"<value>\"` to the config file. The key comes from the one-time MCP configuration shown \
-             when an MCP-enabled API token is created in iru Access.",
-            env = auth::MCP_API_KEY_ENV
+             when an MCP-enabled API token is created in iru Access.{off}",
+            env = auth::MCP_API_KEY_ENV,
+            off = auth::keyring_off_note()
         ))
     })?;
     let profile = auth::resolve_mcp_profile()?.ok_or_else(|| {
