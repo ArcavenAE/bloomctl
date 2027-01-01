@@ -91,13 +91,13 @@ pub struct ResolvedParam {
 /// A malformed config file IS fatal: silent failure here would mask a
 /// real auth misconfiguration.
 pub fn resolve() -> Result<ResolvedToken> {
-    if let Ok(t) = std::env::var(TOKEN_ENV) {
-        if !t.is_empty() {
-            return Ok(ResolvedToken {
-                token: t,
-                source: TokenSource::Env,
-            });
-        }
+    if let Ok(t) = std::env::var(TOKEN_ENV)
+        && !t.is_empty()
+    {
+        return Ok(ResolvedToken {
+            token: t,
+            source: TokenSource::Env,
+        });
     }
     if let Some(t) = read_keyring() {
         return Ok(ResolvedToken {
@@ -162,13 +162,13 @@ pub fn writes_allowed_by_default() -> Result<bool> {
 /// Resolve the MCP API key (the `sk_live:`-prefixed value from the iru
 /// MCP configuration) by walking env → keyring → config `[mcp] api_key`.
 pub fn resolve_mcp_api_key() -> Result<Option<ResolvedToken>> {
-    if let Ok(t) = std::env::var(MCP_API_KEY_ENV) {
-        if !t.is_empty() {
-            return Ok(Some(ResolvedToken {
-                token: t,
-                source: TokenSource::Env,
-            }));
-        }
+    if let Ok(t) = std::env::var(MCP_API_KEY_ENV)
+        && !t.is_empty()
+    {
+        return Ok(Some(ResolvedToken {
+            token: t,
+            source: TokenSource::Env,
+        }));
     }
     if let Some(t) = read_keyring_entry(KEYRING_MCP_USER) {
         return Ok(Some(ResolvedToken {
@@ -221,15 +221,15 @@ fn resolve_param(
             }));
         }
     }
-    if let Some(cfg) = read_config()? {
-        if let Some(v) = from_config(&cfg) {
-            let trimmed = v.trim();
-            if !trimmed.is_empty() {
-                return Ok(Some(ResolvedParam {
-                    value: trimmed.to_string(),
-                    source: ParamSource::Config,
-                }));
-            }
+    if let Some(cfg) = read_config()?
+        && let Some(v) = from_config(&cfg)
+    {
+        let trimmed = v.trim();
+        if !trimmed.is_empty() {
+            return Ok(Some(ResolvedParam {
+                value: trimmed.to_string(),
+                source: ParamSource::Config,
+            }));
         }
     }
     Ok(None)
@@ -247,15 +247,31 @@ fn keyring_disabled() -> bool {
     std::env::var(KEYRING_ENV).is_ok_and(|v| v.trim().eq_ignore_ascii_case("off"))
 }
 
+/// Set the platform's credential store as the default, once. A store that is
+/// already set (a test's stand-in) is kept.
+fn ensure_store() -> keyring_core::Result<()> {
+    if keyring_core::get_default_store().is_some() {
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    keyring_core::set_default_store(apple_native_keyring_store::keychain::Store::new()?);
+    #[cfg(target_os = "windows")]
+    keyring_core::set_default_store(windows_native_keyring_store::Store::new()?);
+    #[cfg(all(unix, not(target_os = "macos")))]
+    keyring_core::set_default_store(zbus_secret_service_keyring_store::Store::new()?);
+    Ok(())
+}
+
 /// The keyring item for one account: the same service and account names as
 /// earlier releases.
-fn keyring_entry(user: &str) -> keyring::Result<keyring::Entry> {
+fn keyring_entry(user: &str) -> keyring_core::Result<keyring_core::Entry> {
     if keyring_disabled() {
-        return Err(keyring::Error::NotSupportedByStore(format!(
+        return Err(keyring_core::Error::NotSupportedByStore(format!(
             "the keyring is switched off by {KEYRING_ENV}=off"
         )));
     }
-    keyring::Entry::new(KEYRING_SERVICE, user)
+    ensure_store()?;
+    keyring_core::Entry::new(KEYRING_SERVICE, user)
 }
 
 fn read_keyring_entry(user: &str) -> Option<String> {
@@ -308,7 +324,7 @@ fn delete_keyring_entry(user: &str) -> Result<bool> {
         keyring_entry(user).map_err(|e| BloomctlError::Auth(format!("keyring open: {e}")))?;
     match entry.delete_credential() {
         Ok(()) => Ok(true),
-        Err(keyring::Error::NoEntry) => Ok(false),
+        Err(keyring_core::Error::NoEntry) => Ok(false),
         Err(e) => Err(BloomctlError::Auth(format!("keyring delete: {e}"))),
     }
 }
@@ -389,10 +405,10 @@ impl McpConfig {
 /// the XDG config dir + `bloomctl/config.toml` is used. Returns `None`
 /// only when neither override nor a home directory is discoverable.
 pub fn config_path() -> Option<PathBuf> {
-    if let Ok(p) = std::env::var(CONFIG_ENV) {
-        if !p.is_empty() {
-            return Some(PathBuf::from(p));
-        }
+    if let Ok(p) = std::env::var(CONFIG_ENV)
+        && !p.is_empty()
+    {
+        return Some(PathBuf::from(p));
     }
     dirs::config_dir().map(|d| d.join("bloomctl").join("config.toml"))
 }

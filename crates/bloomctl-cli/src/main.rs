@@ -642,10 +642,11 @@ fn auth_login(args: AuthLoginArgs) -> anyhow::Result<()> {
         .map(str::trim)
         .filter(|s| !s.is_empty());
 
-    if let Some(r) = region {
-        if r != "us" && r != "eu" {
-            return Err(anyhow!("--region must be `us` or `eu`, got {r:?}"));
-        }
+    if let Some(r) = region
+        && r != "us"
+        && r != "eu"
+    {
+        return Err(anyhow!("--region must be `us` or `eu`, got {r:?}"));
     }
 
     if !token_source_provided && subdomain.is_none() && region.is_none() {
@@ -1051,10 +1052,10 @@ fn mcp_tools(filter: Option<String>) -> anyhow::Result<()> {
     let mut out = stdout.lock();
     let mut emitted = 0usize;
     for (idx, tool) in tools.iter().enumerate() {
-        if let Some(n) = &needle {
-            if !tool.name.to_lowercase().contains(n) {
-                continue;
-            }
+        if let Some(n) = &needle
+            && !tool.name.to_lowercase().contains(n)
+        {
+            continue;
         }
         let record = Record::wrap(
             "mcp_tool",
@@ -1220,12 +1221,11 @@ fn run_list(args: ListArgs) -> anyhow::Result<()> {
     let mut emitted = 0usize;
     for (idx, item) in items_owned.into_iter().enumerate() {
         let record = Record::wrap(spec.name, SourceRef::now(op_id, idx), item);
-        if let Some(prog) = &since_program {
-            if !cel::evaluate(prog, &record, now, "<--since predicate>")
+        if let Some(prog) = &since_program
+            && !cel::evaluate(prog, &record, now, "<--since predicate>")
                 .map_err(|e| anyhow!("{e}"))?
-            {
-                continue;
-            }
+        {
+            continue;
         }
         write_record(&mut out, &record).map_err(|e| anyhow!("{e}"))?;
         emitted += 1;

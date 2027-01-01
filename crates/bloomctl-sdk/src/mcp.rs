@@ -243,10 +243,10 @@ fn parse_rpc_body(body: &str) -> Result<Value> {
             if data.is_empty() {
                 continue;
             }
-            if let Ok(v) = serde_json::from_str::<Value>(data) {
-                if v.get("jsonrpc").is_some() {
-                    return Ok(v);
-                }
+            if let Ok(v) = serde_json::from_str::<Value>(data)
+                && v.get("jsonrpc").is_some()
+            {
+                return Ok(v);
             }
         }
     }
