@@ -1,14 +1,10 @@
 //! `--version` build-identity smoke tests (aae-orc-2586).
 
-use assert_cmd::Command;
+mod common;
 
 #[test]
 fn version_carries_build_id() {
-    let out = Command::cargo_bin("bloomctl")
-        .expect("bloomctl")
-        .arg("--version")
-        .output()
-        .unwrap();
+    let out = common::bloomctl().arg("--version").output().unwrap();
     assert!(out.status.success());
     let text = String::from_utf8(out.stdout).unwrap();
     // "<name> <semver> (<build-id>)" — build id is parenthesized and

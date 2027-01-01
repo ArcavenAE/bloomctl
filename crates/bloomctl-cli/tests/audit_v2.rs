@@ -10,11 +10,11 @@
 //! These tests redirect audit output to a per-test tempdir via
 //! `BLOOMCTL_AUDIT_DIR` so they don't pollute the user's real trail.
 
+mod common;
+
 use std::io::Write;
 use std::path::PathBuf;
-use std::process::{Command, Stdio};
-
-use assert_cmd::cargo::CommandCargoExt;
+use std::process::Stdio;
 
 fn fixture_path(name: &str) -> String {
     format!("../../examples/fixtures/{name}.jsonl")
@@ -63,7 +63,7 @@ fn read_audit_lines(dir: &PathBuf) -> Vec<serde_json::Value> {
 fn filter_emits_v2_verb_event_with_predicate_fields() {
     let dir = tempdir();
 
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["filter", "--where", r#"severity == "critical""#]);
     cmd.env("BLOOMCTL_AUDIT_DIR", &dir);
     cmd.env_remove("BLOOMCTL_API_TOKEN");
@@ -107,7 +107,7 @@ fn filter_emits_v2_verb_event_with_predicate_fields() {
 fn invocation_carries_build_id() {
     let dir = tempdir();
 
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["filter", "--where", r#"severity == "critical""#]);
     cmd.env("BLOOMCTL_AUDIT_DIR", &dir);
     cmd.env_remove("BLOOMCTL_API_TOKEN");
@@ -151,7 +151,7 @@ fn filter_ast_shape_is_value_independent() {
         (&dir_a, r#"severity == "critical""#),
         (&dir_b, r#"severity == "high""#),
     ] {
-        let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+        let mut cmd = common::bloomctl_std();
         cmd.args(["filter", "--where", predicate]);
         cmd.env("BLOOMCTL_AUDIT_DIR", dir);
         cmd.stdin(Stdio::piped()).stdout(Stdio::piped());
@@ -190,7 +190,7 @@ fn filter_ast_shape_changes_when_structure_changes() {
         (&dir_a, r#"severity == "critical""#),
         (&dir_b, r#"severity in ["critical", "high"]"#),
     ] {
-        let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+        let mut cmd = common::bloomctl_std();
         cmd.args(["filter", "--where", predicate]);
         cmd.env("BLOOMCTL_AUDIT_DIR", dir);
         cmd.stdin(Stdio::piped()).stdout(Stdio::piped());
@@ -223,7 +223,7 @@ fn filter_ast_shape_changes_when_structure_changes() {
 fn enrich_emits_v2_verb_event_with_recipe_id() {
     let dir = tempdir();
 
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut cmd = common::bloomctl_std();
     cmd.args([
         "enrich",
         "--with",
@@ -261,7 +261,7 @@ fn enrich_emits_v2_verb_event_with_recipe_id() {
 #[test]
 fn audit_can_be_disabled_with_off_env() {
     let dir = tempdir();
-    let mut cmd = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut cmd = common::bloomctl_std();
     cmd.args(["filter", "--where", r#"severity == "critical""#]);
     cmd.env("BLOOMCTL_AUDIT_DIR", &dir);
     cmd.env("BLOOMCTL_AUDIT", "off");
@@ -287,7 +287,7 @@ fn pipeline_filter_then_enrich_emits_two_verb_lines() {
     let dir = tempdir();
 
     // First stage: filter
-    let mut filter = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut filter = common::bloomctl_std();
     filter.args(["filter", "--where", r#"_kind == "device""#]);
     filter.env("BLOOMCTL_AUDIT_DIR", &dir);
     filter.stdin(Stdio::piped()).stdout(Stdio::piped());
@@ -303,7 +303,7 @@ fn pipeline_filter_then_enrich_emits_two_verb_lines() {
     assert!(filter_out.status.success());
 
     // Second stage: enrich on the filtered output
-    let mut enrich = Command::cargo_bin("bloomctl").expect("bloomctl");
+    let mut enrich = common::bloomctl_std();
     enrich.args([
         "enrich",
         "--with",
