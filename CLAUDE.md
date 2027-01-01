@@ -18,7 +18,7 @@ also operates iru's published MCP server as a client.
 
 ## Build / Run / Test
 
-Requires: Rust 1.85+ (Edition 2024), `just`, nightly rustfmt.
+Requires: Rust 1.89+ (Edition 2024), `just`, nightly rustfmt.
 
 ```sh
 just build              # cargo build --workspace
@@ -52,7 +52,7 @@ so every consumer inherits them.
 
 ## Conventions
 
-- **Language:** Rust, edition 2024, MSRV 1.85.
+- **Language:** Rust, edition 2024, MSRV 1.89.
 - **No unsafe:** `#![forbid(unsafe_code)]` everywhere.
 - **Generated code:** `bloomctl-api` is rebuilt from `spec/`; do not hand-edit.
 - **Auth:** token via env (`BLOOMCTL_API_TOKEN`) → keyring → config;
