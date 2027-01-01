@@ -26,6 +26,7 @@ pub const CONFIG_ENV: &str = "BLOOMCTL_CONFIG";
 pub const MCP_API_KEY_ENV: &str = "BLOOMCTL_MCP_API_KEY";
 pub const MCP_PROFILE_ENV: &str = "BLOOMCTL_MCP_PROFILE";
 pub const MCP_URL_ENV: &str = "BLOOMCTL_MCP_URL";
+pub const KEYRING_ENV: &str = "BLOOMCTL_KEYRING";
 pub const KEYRING_SERVICE: &str = "bloomctl";
 pub const KEYRING_USER: &str = "default";
 pub const KEYRING_MCP_USER: &str = "mcp-api-key";
@@ -240,8 +241,25 @@ pub fn read_keyring() -> Option<String> {
     read_keyring_entry(KEYRING_USER)
 }
 
+/// `BLOOMCTL_KEYRING=off` leaves the platform keyring alone: nothing is read,
+/// written or deleted. Tests set it so they never touch a developer's keyring.
+fn keyring_disabled() -> bool {
+    std::env::var(KEYRING_ENV).is_ok_and(|v| v.trim().eq_ignore_ascii_case("off"))
+}
+
+/// The keyring item for one account: the same service and account names as
+/// earlier releases.
+fn keyring_entry(user: &str) -> keyring::Result<keyring::Entry> {
+    if keyring_disabled() {
+        return Err(keyring::Error::NotSupportedByStore(format!(
+            "the keyring is switched off by {KEYRING_ENV}=off"
+        )));
+    }
+    keyring::Entry::new(KEYRING_SERVICE, user)
+}
+
 fn read_keyring_entry(user: &str) -> Option<String> {
-    let entry = keyring::Entry::new(KEYRING_SERVICE, user).ok()?;
+    let entry = keyring_entry(user).ok()?;
     entry.get_password().ok()
 }
 
@@ -266,8 +284,8 @@ fn store_keyring_entry(user: &str, secret: &str) -> Result<()> {
     if secret.is_empty() {
         return Err(BloomctlError::Auth("value must not be empty".into()));
     }
-    let entry = keyring::Entry::new(KEYRING_SERVICE, user)
-        .map_err(|e| BloomctlError::Auth(format!("keyring open: {e}")))?;
+    let entry =
+        keyring_entry(user).map_err(|e| BloomctlError::Auth(format!("keyring open: {e}")))?;
     entry
         .set_password(secret)
         .map_err(|e| BloomctlError::Auth(format!("keyring write: {e}")))?;
@@ -286,8 +304,8 @@ pub fn delete_mcp_keyring() -> Result<bool> {
 }
 
 fn delete_keyring_entry(user: &str) -> Result<bool> {
-    let entry = keyring::Entry::new(KEYRING_SERVICE, user)
-        .map_err(|e| BloomctlError::Auth(format!("keyring open: {e}")))?;
+    let entry =
+        keyring_entry(user).map_err(|e| BloomctlError::Auth(format!("keyring open: {e}")))?;
     match entry.delete_credential() {
         Ok(()) => Ok(true),
         Err(keyring::Error::NoEntry) => Ok(false),
